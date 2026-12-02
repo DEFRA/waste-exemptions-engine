@@ -6,6 +6,7 @@
 
 **Implemented enhancements:**
 
+- \[RUBY-4573\] Add permit\_application\_updated\_at column [\#1585](https://github.com/DEFRA/waste-exemptions-engine/pull/1585) ([brujeo](https://github.com/brujeo))
 - Feature/ruby 4499 notify references [\#1564](https://github.com/DEFRA/waste-exemptions-engine/pull/1564) ([PaulDoyle-EA](https://github.com/PaulDoyle-EA))
 - \[RUBY-4498\] Add permit application fields to registrations table [\#1563](https://github.com/DEFRA/waste-exemptions-engine/pull/1563) ([brujeo](https://github.com/brujeo))
 - Feature/ruby 4496 wex inservice reg reform coming content changes [\#1558](https://github.com/DEFRA/waste-exemptions-engine/pull/1558) ([brujeo](https://github.com/brujeo))
@@ -339,6 +340,7 @@
 
 **Fixed bugs:**
 
+- \[RUBY-4600\] Update every communication log a delivery receipt covers [\#1580](https://github.com/DEFRA/waste-exemptions-engine/pull/1580) ([jjromeo](https://github.com/jjromeo))
 - \[RUBY-4431\] Fix presenter to pick up correct exemption in the highest band [\#1556](https://github.com/DEFRA/waste-exemptions-engine/pull/1556) ([brujeo](https://github.com/brujeo))
 - \[RUBY-4395\] Send proof of payment for overpayments [\#1552](https://github.com/DEFRA/waste-exemptions-engine/pull/1552) ([jjromeo](https://github.com/jjromeo))
 - \[RUBY-4241\] Require defra\_ruby\_map in the engine [\#1544](https://github.com/DEFRA/waste-exemptions-engine/pull/1544) ([brujeo](https://github.com/brujeo))
@@ -552,6 +554,11 @@
 
 **Merged pull requests:**
 
+- Bump webmock from 3.34.0 to 3.41.0 [\#1590](https://github.com/DEFRA/waste-exemptions-engine/pull/1590) ([dependabot[bot]](https://github.com/apps/dependabot))
+- Bump addressable from 2.9.2 to 2.10.0 [\#1589](https://github.com/DEFRA/waste-exemptions-engine/pull/1589) ([dependabot[bot]](https://github.com/apps/dependabot))
+- Bump websocket-driver from 0.8.2 to 0.9.1 [\#1588](https://github.com/DEFRA/waste-exemptions-engine/pull/1588) ([dependabot[bot]](https://github.com/apps/dependabot))
+- Bump defra\_ruby\_email from 1.3.0 to 1.3.1 [\#1581](https://github.com/DEFRA/waste-exemptions-engine/pull/1581) ([dependabot[bot]](https://github.com/apps/dependabot))
+- bump dependencies and changelog update 20/11/2026 [\#1579](https://github.com/DEFRA/waste-exemptions-engine/pull/1579) ([brujeo](https://github.com/brujeo))
 - \[RUBY-4603\] Bump Ruby version to 3.4.13 [\#1578](https://github.com/DEFRA/waste-exemptions-engine/pull/1578) ([brujeo](https://github.com/brujeo))
 - \[RUBY-4580\] Index communication logs on template ID and label [\#1577](https://github.com/DEFRA/waste-exemptions-engine/pull/1577) ([jjromeo](https://github.com/jjromeo))
 - Bump rspec-rails from 8.0.4 to 8.1.0 [\#1573](https://github.com/DEFRA/waste-exemptions-engine/pull/1573) ([dependabot[bot]](https://github.com/apps/dependabot))
