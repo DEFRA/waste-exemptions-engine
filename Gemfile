@@ -58,6 +58,11 @@ gemspec
 
 gem "defra_ruby_map", ">= 0.2.3"
 
+# Not published to RubyGems, so loaded from GitHub
+gem "defra_ruby_padlock",
+    git: "https://github.com/DEFRA/defra-ruby-padlock",
+    branch: "main"
+
 # Declare any dependencies that are still in development here instead of in
 # your gemspec. These might include edge Rails or gems from your path or
 # Git. Remember to move these dependencies to your gemspec before releasing

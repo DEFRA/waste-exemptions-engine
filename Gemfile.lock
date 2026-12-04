@@ -1,3 +1,11 @@
+GIT
+  remote: https://github.com/DEFRA/defra-ruby-padlock
+  revision: 7ce9b0960917a328c1cb426301ea6ed67c04462e
+  branch: main
+  specs:
+    defra_ruby_padlock (0.1.0)
+      rest-client (~> 2.1)
+
 PATH
   remote: .
   specs:
@@ -11,6 +19,7 @@ PATH
       defra_ruby_email
       defra_ruby_govpay
       defra_ruby_map
+      defra_ruby_padlock
       defra_ruby_validators
       ffi-geos (~> 1.2.0)
       github_changelog_generator (~> 1.18.0)
@@ -574,6 +583,7 @@ DEPENDENCIES
   dartsass-sprockets
   database_cleaner
   defra_ruby_map (>= 0.2.3)
+  defra_ruby_padlock!
   defra_ruby_style
   defra_ruby_template (~> 6.4)
   dotenv-rails
