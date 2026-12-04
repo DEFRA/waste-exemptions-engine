@@ -470,6 +470,21 @@ WasteExemptionsEngine::Engine.routes.draw do
                     on: :collection
               end
 
+    resources :payment_status_forms,
+              only: %i[new],
+              path: "payment-status",
+              path_names: { new: "" } do
+                post ":uuid/check",
+                     to: "payment_status_forms#check",
+                     as: "check",
+                     on: :collection
+
+                post ":uuid/cancel",
+                     to: "payment_status_forms#cancel",
+                     as: "cancel",
+                     on: :collection
+              end
+
     resources :registration_received_pending_payment_forms,
               only: %i[new],
               path: "registration-received-pending-payment",

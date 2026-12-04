@@ -16,6 +16,9 @@ en:
           card_hint: You will be transferred to our secure GovPay site. We accept MasterCard, Maestro and Visa.
           bank: Pay by bank transfer
         payment_submit_button_label: Proceed to payment
+      create:
+        padlock_error_title: A problem with your payment
+        padlock_error: The payment could not be sent to Padlock. Please try again or select a different payment method.
   activemodel:
     errors:
       models:

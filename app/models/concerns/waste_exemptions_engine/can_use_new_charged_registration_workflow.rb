@@ -71,6 +71,7 @@ module WasteExemptionsEngine
         state :declaration_form
         state :payment_summary_form
         state :govpay_form
+        state :payment_status_form
         state :registration_complete_form
         state :registration_received_pending_payment_form
 
@@ -404,6 +405,10 @@ module WasteExemptionsEngine
           ### PAYMENT SUMMARY
 
           transitions from: :payment_summary_form,
+                      to: :payment_status_form,
+                      if: %i[paying_by_card? padlock_payments_enabled?]
+
+          transitions from: :payment_summary_form,
                       to: :govpay_form,
                       if: :paying_by_card?
 
@@ -417,6 +422,8 @@ module WasteExemptionsEngine
           #             if: :pending_online_payment?
 
           transitions from: :govpay_form, to: :registration_complete_form
+
+          transitions from: :payment_status_form, to: :registration_complete_form
 
           ### CHECK YOUR ANSWERS CHANGE MINI-FLOW
 
@@ -610,6 +617,11 @@ module WasteExemptionsEngine
 
     def multisite_feature_enabled?
       WasteExemptionsEngine::FeatureToggle.active?(:enable_multisite)
+    end
+
+    def padlock_payments_enabled?
+      WasteExemptionsEngine.configuration.host_is_back_office? &&
+        WasteExemptionsEngine::FeatureToggle.active?(:enable_padlock_payments)
     end
 
     private
