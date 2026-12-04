@@ -2,6 +2,7 @@
 
 module WasteExemptionsEngine
   class GovpayFormsController < FormsController
+    include CanSetRegistrationReference
 
     def new
       super(GovpayForm, "govpay_form")
@@ -55,14 +56,6 @@ module WasteExemptionsEngine
         @transient_registration = NewChargedRegistration.new
         redirect_to_correct_form
       end
-    end
-
-    # create a placeholder registration so we can include the reference in the Govpay payment receipt
-    def set_registration_reference
-      return if @transient_registration.reference.present?
-
-      placeholder_registration = Registration.create!(account: Account.new, placeholder: true)
-      @transient_registration.update(reference: placeholder_registration.reference)
     end
 
     def prepare_for_payment
