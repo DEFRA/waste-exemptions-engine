@@ -5,12 +5,15 @@ en:
         title: Declaration
         heading: Declaration
         notice: You can be prosecuted and fined if you knowingly provide false or misleading information.
-        list_item_1: |
-          You must operate within the limits and conditions of your exemption. If you do not, you will not
-          be exempt and your activity will be illegal.
-        list_item_2: You are authorised to provide the information in this registration.
-        list_item_3: By registering, you confirm that the information you have provided is true.
-        declaration_text: I understand and agree with the declaration above.
+        list_item_1_html: "You must comply with the requirements for waste exemption registrations. See %{link} (opens new tab)"
+        list_item_2_html: "You must operate within the limits and conditions of your waste exemption(s). See %{link} (opens new tab)"
+        list_item_3: You may be prosecuted if you do not follow the registration rules and exemption conditions as legally required.
+        registration_rules_link_text: Registration rules and guidance
+        registration_rules_link_url: https://www.gov.uk/government/publications/waste-exemptions-how-to-choose-register-and-pay/registration-rules-and-guidance
+        exemption_guides_link_text: WEX guides
+        exemption_guides_link_url: https://www.gov.uk/government/collections/waste-exemption-guides
+        confirm_text: "I confirm that:"
+        declaration_text: I am authorised to give the information in this registration and it is true to the best of my knowledge and belief.
         privacy_link_text: "Privacy: how we use your personal information (opens new tab)"
         error_heading: A problem to fix
         next_button: Continue
