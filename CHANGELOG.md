@@ -6,6 +6,7 @@
 
 **Implemented enhancements:**
 
+- \[RUBY-4585\] Update declaration page content [\#1592](https://github.com/DEFRA/waste-exemptions-engine/pull/1592) ([jjromeo](https://github.com/jjromeo))
 - \[RUBY-4573\] Add permit\_application\_updated\_at column [\#1585](https://github.com/DEFRA/waste-exemptions-engine/pull/1585) ([brujeo](https://github.com/brujeo))
 - Feature/ruby 4499 notify references [\#1564](https://github.com/DEFRA/waste-exemptions-engine/pull/1564) ([PaulDoyle-EA](https://github.com/PaulDoyle-EA))
 - \[RUBY-4498\] Add permit application fields to registrations table [\#1563](https://github.com/DEFRA/waste-exemptions-engine/pull/1563) ([brujeo](https://github.com/brujeo))
@@ -554,6 +555,7 @@
 
 **Merged pull requests:**
 
+- Update CHANGELOG.md [\#1591](https://github.com/DEFRA/waste-exemptions-engine/pull/1591) ([brujeo](https://github.com/brujeo))
 - Bump webmock from 3.34.0 to 3.41.0 [\#1590](https://github.com/DEFRA/waste-exemptions-engine/pull/1590) ([dependabot[bot]](https://github.com/apps/dependabot))
 - Bump addressable from 2.9.2 to 2.10.0 [\#1589](https://github.com/DEFRA/waste-exemptions-engine/pull/1589) ([dependabot[bot]](https://github.com/apps/dependabot))
 - Bump websocket-driver from 0.8.2 to 0.9.1 [\#1588](https://github.com/DEFRA/waste-exemptions-engine/pull/1588) ([dependabot[bot]](https://github.com/apps/dependabot))
