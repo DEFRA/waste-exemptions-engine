@@ -29,7 +29,10 @@ module WasteExemptionsEngine
     end
 
     def process_refund_webhook(webhook_body)
+      # The handler returns nothing when the webhook reports a refund which is already recorded
+      # and confirmed, which is not an error.
       result = GovpayRefundWebhookHandler.run(webhook_body)
+      return if result.blank?
 
       Rails.logger.info "Processed refund webhook for refund_id: #{result[:id]}, status: #{result[:status]}"
     end
