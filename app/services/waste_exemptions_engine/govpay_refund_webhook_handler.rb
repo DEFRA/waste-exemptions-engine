@@ -9,10 +9,11 @@ module WasteExemptionsEngine
 
       @govpay_payment_id = webhook_body[:resource_id]
 
+      # Zero means we already hold the refund, so this webhook confirms it rather than reporting a new one.
+      return update_pending_refund if refunded_amount.zero?
+
       unless -refunded_amount < max_refundable
-        Rails.logger.warn "Webhook refund amount #{webhook_refund_amount} " \
-                          "minus previous total refund amount #{amount_already_refunded} exceeds maximum " \
-                          "refundable amount #{max_refundable} on payment #{@original_payment.govpay_id}"
+        log_refund_exceeds_maximum
         return
       end
 
@@ -32,6 +33,40 @@ module WasteExemptionsEngine
     end
 
     private
+
+    def log_refund_exceeds_maximum
+      Rails.logger.warn "Webhook refund amount #{webhook_refund_amount} " \
+                        "minus previous total refund amount #{amount_already_refunded} exceeds maximum " \
+                        "refundable amount #{max_refundable} on payment #{@original_payment.govpay_id}"
+    end
+
+    def update_pending_refund
+      @refund = pending_refund
+
+      if refund.blank?
+        Rails.logger.info "No refund to record or update for payment #{govpay_payment_id} from refund webhook"
+        return
+      end
+
+      previous_status = refund.payment_status
+
+      result = DefraRubyGovpay::WebhookRefundService.run(webhook_body, previous_status: previous_status)
+
+      refund.update!(payment_status: result[:status])
+
+      Rails.logger.info "Updated status from #{previous_status} to #{refund.payment_status} for refund " \
+                        "#{refund.id}, payment #{govpay_payment_id}, registration #{registration.reference}"
+
+      result
+    end
+
+    def pending_refund
+      @pending_refund ||= Payment.where(
+        payment_type: Payment::PAYMENT_TYPE_REFUND,
+        payment_status: Payment::PAYMENT_STATUS_SUBMITTED,
+        refunded_payment_govpay_id: govpay_payment_id
+      ).order(:created_at).last
+    end
 
     def original_payment
       @original_payment ||= Payment.find_by(

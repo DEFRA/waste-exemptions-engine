@@ -89,6 +89,100 @@ module WasteExemptionsEngine
             end
           end
 
+          context "when a submitted refund accounts for the refunded amount" do
+            let!(:pending_refund) do
+              create(:payment,
+                     payment_type: Payment::PAYMENT_TYPE_REFUND,
+                     payment_status: Payment::PAYMENT_STATUS_SUBMITTED,
+                     refunded_payment_govpay_id: wex_original_payment.govpay_id,
+                     associated_payment: wex_original_payment,
+                     account: registration.account,
+                     payment_amount: -refunded_amount)
+            end
+
+            it { expect { run_service }.not_to change(Payment, :count) }
+
+            it "updates the submitted refund" do
+              run_service
+
+              expect(pending_refund.reload.payment_status).to eq Payment::PAYMENT_STATUS_SUCCESS
+            end
+
+            it "counts the refund in the balance" do
+              expect { run_service }.to change { registration.reload.account.balance }.by(-refunded_amount)
+            end
+
+            context "when the refund was unsuccessful" do
+              before { webhook_body["resource"]["state"]["status"] = "error" }
+
+              it "updates the submitted refund to error" do
+                run_service
+
+                expect(pending_refund.reload.payment_status).to eq Payment::PAYMENT_STATUS_ERROR
+              end
+            end
+
+            context "when the webhook status is not one a submitted refund can move to" do
+              before { webhook_body["resource"]["state"]["status"] = Payment::PAYMENT_STATUS_CREATED }
+
+              it { expect { run_service }.to raise_error(DefraRubyGovpay::WebhookBaseService::InvalidStatusTransition) }
+
+              it "leaves the refund alone" do
+                suppress(StandardError) { run_service }
+
+                expect(pending_refund.reload.payment_status).to eq Payment::PAYMENT_STATUS_SUBMITTED
+              end
+            end
+          end
+
+          context "when the refund has already been confirmed" do
+            before do
+              create(:payment,
+                     payment_type: Payment::PAYMENT_TYPE_REFUND,
+                     payment_status: Payment::PAYMENT_STATUS_SUCCESS,
+                     refunded_payment_govpay_id: wex_original_payment.govpay_id,
+                     associated_payment: wex_original_payment,
+                     account: registration.account,
+                     payment_amount: -refunded_amount)
+            end
+
+            it { expect { run_service }.not_to change(Payment, :count) }
+          end
+
+          context "when a submitted refund follows an earlier successful one" do
+            let(:earlier_refund_amount) { 300 }
+            let!(:pending_refund) do
+              create(:payment,
+                     payment_type: Payment::PAYMENT_TYPE_REFUND,
+                     payment_status: Payment::PAYMENT_STATUS_SUBMITTED,
+                     refunded_payment_govpay_id: wex_original_payment.govpay_id,
+                     associated_payment: wex_original_payment,
+                     account: registration.account,
+                     payment_amount: -532)
+            end
+
+            before do
+              create(:payment,
+                     payment_type: Payment::PAYMENT_TYPE_REFUND,
+                     payment_status: Payment::PAYMENT_STATUS_SUCCESS,
+                     refunded_payment_govpay_id: wex_original_payment.govpay_id,
+                     associated_payment: wex_original_payment,
+                     account: registration.account,
+                     payment_amount: -earlier_refund_amount)
+
+              # The webhook amount is cumulative: £3.00 already refunded plus the £5.32 submitted.
+              webhook_body["resource"]["refund_summary"]["amount_submitted"] = earlier_refund_amount + 532
+            end
+
+            it { expect { run_service }.not_to change(Payment, :count) }
+
+            it "updates the submitted refund" do
+              run_service
+
+              expect(pending_refund.reload.payment_status).to eq Payment::PAYMENT_STATUS_SUCCESS
+            end
+          end
+
           context "when a partial refund already exists" do
             # The original payment amount is £10.00; here we create a £3.00 pre-existing refund.
             before do
