@@ -29,8 +29,7 @@ module WasteExemptionsEngine
     end
 
     def process_refund_webhook(webhook_body)
-      # The handler returns nothing when the webhook reports a refund which is already recorded
-      # and confirmed, which is not an error.
+      # Nothing comes back when the refund is already recorded and confirmed, which is not an error.
       result = GovpayRefundWebhookHandler.run(webhook_body)
       return if result.blank?
 
