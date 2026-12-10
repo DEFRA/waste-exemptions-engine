@@ -5,11 +5,16 @@ module WasteExemptionsEngine
     def new
       return unless super(PaymentStatusForm, "payment_status_form")
 
-      @payment = Payment.where(order: @transient_registration.order).where.not(govpay_id: nil).order(:id).last
+      @payment = Payment.where(order: @transient_registration.order).order(:id).last
+      # Set by PadlockPaymentJob when the payment could not be sent
+      respond_to_failed_send if @payment.payment_status == Payment::PAYMENT_STATUS_ERROR
     end
 
     def check
       return unless set_up_form(PaymentStatusForm, "payment_status_form", params[:token])
+      # Set by PadlockPaymentJob when the payment could not be sent
+      return respond_to_failed_send if payment.payment_status == Payment::PAYMENT_STATUS_ERROR
+      return respond_to_payment_being_sent if payment.payment_status == Payment::PAYMENT_STATUS_CREATED
 
       govpay_payment_status = GovpayPaymentDetailsService.new(payment_uuid: payment.payment_uuid, is_moto: true)
                                                          .govpay_payment_status
@@ -29,11 +34,14 @@ module WasteExemptionsEngine
     def cancel
       return unless set_up_form(PaymentStatusForm, "payment_status_form", params[:token])
 
-      DefraRubyGovpay::API.new(host_is_back_office: true).send_request(
-        method: :post,
-        path: "/payments/#{payment.govpay_id}/cancel",
-        is_moto: true
-      )
+      # No GOV.UK Pay payment yet if PadlockPaymentJob has not got that far
+      if payment.govpay_id.present?
+        DefraRubyGovpay::API.new(host_is_back_office: true).send_request(
+          method: :post,
+          path: "/payments/#{payment.govpay_id}/cancel",
+          is_moto: true
+        )
+      end
       payment.update(payment_status: Payment::PAYMENT_STATUS_CANCELLED)
 
       form_error_message(:cancel)
@@ -49,6 +57,18 @@ module WasteExemptionsEngine
     def respond_to_successful_payment
       GovpayCallbackService.new(payment.payment_uuid).valid_success?
       @transient_registration.next!
+      redirect_to_correct_form
+    end
+
+    def respond_to_failed_send
+      flash[:error] = I18n.t(".waste_exemptions_engine.payment_status_forms.check.send_failed_title")
+      flash[:error_details] = I18n.t(".waste_exemptions_engine.payment_status_forms.check.send_failed")
+      go_back
+    end
+
+    def respond_to_payment_being_sent
+      flash[:error] = I18n.t(".waste_exemptions_engine.payment_status_forms.check.sending_title")
+      flash[:error_details] = I18n.t(".waste_exemptions_engine.payment_status_forms.check.sending")
       redirect_to_correct_form
     end
 

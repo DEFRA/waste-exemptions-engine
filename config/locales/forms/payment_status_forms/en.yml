@@ -5,8 +5,14 @@ en:
         title: Open Padlock in Storm to process this payment
         heading: Open Padlock in Storm to process this payment
         instructions: Once the payment has come through, click 'Get payment status' below.
+        sending_heading: Sending the payment to Padlock
+        sending_instructions: This page will update when the PADLOCK panel opens in Storm DTA. This can take up to 30 seconds.
         check_button: Get payment status
         cancel_button: Cancel payment
       check:
         pending_title: The payment has not come through yet
         pending: Wait for the caller to finish entering their card details in Padlock, then get the payment status again.
+        sending_title: The payment is still being sent to Padlock
+        sending: Wait for the PADLOCK panel to open in Storm DTA, then get the payment status again.
+        send_failed_title: A problem with your payment
+        send_failed: The payment could not be sent to Padlock. Make sure you are logged in to Storm DTA and on a call with the customer, then try again.

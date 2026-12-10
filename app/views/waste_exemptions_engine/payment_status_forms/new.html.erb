@@ -2,13 +2,24 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-l"><%= t(".heading") %></h1>
-    <p class="govuk-body"><%= t(".instructions") %></p>
+    <% if @payment.payment_status == WasteExemptionsEngine::Payment::PAYMENT_STATUS_CREATED %>
+      <%# PadlockPaymentJob is still sending the payment: reload until it has finished %>
+      <% content_for :page_scripts do %>
+        <meta http-equiv="refresh" content="2">
+      <% end %>
+      <h1 class="govuk-heading-l"><%= t(".sending_heading") %></h1>
+      <p class="govuk-body"><%= t(".sending_instructions") %></p>
+    <% else %>
+      <h1 class="govuk-heading-l"><%= t(".heading") %></h1>
+      <p class="govuk-body"><%= t(".instructions") %></p>
+    <% end %>
 
     <div class="govuk-button-group">
-      <%= button_to t(".check_button"),
-                    check_payment_status_forms_path(token: @payment_status_form.token, uuid: @payment.payment_uuid),
-                    class: "govuk-button" %>
+      <% unless @payment.payment_status == WasteExemptionsEngine::Payment::PAYMENT_STATUS_CREATED %>
+        <%= button_to t(".check_button"),
+                      check_payment_status_forms_path(token: @payment_status_form.token, uuid: @payment.payment_uuid),
+                      class: "govuk-button" %>
+      <% end %>
       <%= button_to t(".cancel_button"),
                     cancel_payment_status_forms_path(token: @payment_status_form.token, uuid: @payment.payment_uuid),
                     class: "govuk-button govuk-button--secondary" %>

@@ -27,17 +27,14 @@ module WasteExemptionsEngine
     def initiate_padlock_payment
       set_registration_reference
 
-      PadlockPaymentService.new(@transient_registration, @transient_registration.order)
-                           .initiate(agent_email: current_user.email)
+      payment, user_id = PadlockPaymentService.new(@transient_registration, @transient_registration.order)
+                                              .prepare(agent_email: current_user.email)
+      PadlockPaymentJob.perform_later(payment_uuid: payment.payment_uuid, user_id:)
     rescue StandardError => e
       Rails.logger.error "Error sending payment to Padlock: #{e.class}: #{e.message} (#{e.backtrace&.first})"
       @transient_registration.previous_valid_state!
       flash[:error] = I18n.t(".waste_exemptions_engine.payment_summary_forms.create.padlock_error_title")
-      details_key = case e
-                    when PadlockPaymentService::AgentNotFoundError then "padlock_agent_not_found"
-                    when PadlockPaymentService::AgentNotOnCallError then "padlock_agent_not_on_call"
-                    else "padlock_error"
-                    end
+      details_key = e.is_a?(PadlockPaymentService::AgentNotFoundError) ? "padlock_agent_not_found" : "padlock_error"
       flash[:error_details] = I18n.t(".waste_exemptions_engine.payment_summary_forms.create.#{details_key}",
                                      email: current_user.email)
     end
