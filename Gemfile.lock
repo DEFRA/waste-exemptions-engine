@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/DEFRA/defra-ruby-padlock
-  revision: 7ce9b0960917a328c1cb426301ea6ed67c04462e
+  revision: df12ad0d131e04ce577eb15f4c78c399f2ee88f4
   branch: main
   specs:
     defra_ruby_padlock (0.1.0)
