@@ -33,7 +33,13 @@ module WasteExemptionsEngine
       Rails.logger.error "Error sending payment to Padlock: #{e.class}: #{e.message} (#{e.backtrace&.first})"
       @transient_registration.previous_valid_state!
       flash[:error] = I18n.t(".waste_exemptions_engine.payment_summary_forms.create.padlock_error_title")
-      flash[:error_details] = I18n.t(".waste_exemptions_engine.payment_summary_forms.create.padlock_error")
+      details_key = case e
+                    when PadlockPaymentService::AgentNotFoundError then "padlock_agent_not_found"
+                    when PadlockPaymentService::AgentNotOnCallError then "padlock_agent_not_on_call"
+                    else "padlock_error"
+                    end
+      flash[:error_details] = I18n.t(".waste_exemptions_engine.payment_summary_forms.create.#{details_key}",
+                                     email: current_user.email)
     end
   end
 end

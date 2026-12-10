@@ -19,6 +19,8 @@ en:
       create:
         padlock_error_title: A problem with your payment
         padlock_error: The payment could not be sent to Padlock. Please try again or select a different payment method.
+        padlock_agent_not_found: No Storm user was found for %{email}. Sign in to the back office with the email address you use for Storm, or ask for a Storm account, then try again.
+        padlock_agent_not_on_call: Storm DTA is not ready to take this payment. Make sure you are logged in to Storm DTA and on a call with the customer, then try again.
   activemodel:
     errors:
       models:

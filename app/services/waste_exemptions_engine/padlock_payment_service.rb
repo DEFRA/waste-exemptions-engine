@@ -4,8 +4,14 @@ module WasteExemptionsEngine
   # Takes a back office card payment by phone: creates a GOV.UK Pay MOTO payment and asks
   # Storm Padlock to collect the card details for it on the agent's call.
   class PadlockPaymentService < GovpayPaymentService
+    # No Storm user has the agent's email address
+    class AgentNotFoundError < StandardError; end
+
+    # Padlock refuses the payment because the agent is not on a call in Storm DTA
+    class AgentNotOnCallError < StandardError; end
+
     def initiate(agent_email:)
-      user_id = DefraRuby::Padlock::UserDetailsService.run(email: agent_email).user_id
+      user_id = find_storm_user_id(agent_email)
 
       @payment = find_or_create_payment
       govpay_payment = JSON.parse(send_govpay_payment_request(@payment).body)
@@ -19,10 +25,28 @@ module WasteExemptionsEngine
         transaction_reference: @payment.payment_uuid,
         description: payment_description
       )
-      DefraRuby::Padlock::InitiatePaymentService.run(body: body)
+      send_to_padlock(body)
     end
 
     private
+
+    # Padlock responds with 404 when no Storm user has this email address
+    def find_storm_user_id(agent_email)
+      DefraRuby::Padlock::UserDetailsService.run(email: agent_email).user_id
+    rescue DefraRuby::Padlock::ApiError => e
+      raise AgentNotFoundError, e.message if e.status == 404
+
+      raise
+    end
+
+    # With checkUserReadyForPayment, Padlock responds with 404 when the agent is not on a call
+    def send_to_padlock(body)
+      DefraRuby::Padlock::InitiatePaymentService.run(body: body)
+    rescue DefraRuby::Padlock::ApiError => e
+      raise AgentNotOnCallError, e.message if e.status == 404
+
+      raise
+    end
 
     def payment_params(payment)
       {
