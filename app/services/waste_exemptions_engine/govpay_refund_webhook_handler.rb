@@ -95,9 +95,11 @@ module WasteExemptionsEngine
       @max_refundable ||= original_payment.payment_amount + amount_already_refunded
     end
 
+    # An unsuccessful refund took no money, so it must not count towards what has been refunded.
     def amount_already_refunded
       @amount_already_refunded ||= Payment.where(
         payment_type: Payment::PAYMENT_TYPE_REFUND,
+        payment_status: [Payment::PAYMENT_STATUS_SUCCESS, Payment::PAYMENT_STATUS_SUBMITTED],
         refunded_payment_govpay_id: govpay_payment_id
       ).sum(&:payment_amount)
     end

@@ -80,6 +80,7 @@ module WasteExemptionsEngine
             before do
               create(:payment,
                      payment_type: Payment::PAYMENT_TYPE_REFUND,
+                     payment_status: Payment::PAYMENT_STATUS_SUCCESS,
                      refunded_payment_govpay_id: wex_original_payment.govpay_id,
                      payment_amount: - wex_original_payment.payment_amount)
             end
@@ -147,6 +148,37 @@ module WasteExemptionsEngine
             end
 
             it { expect { run_service }.not_to change(Payment, :count) }
+          end
+
+          context "when an unsuccessful refund is recorded against the payment" do
+            let(:failed_refund_amount) { refunded_amount }
+
+            before do
+              create(:payment,
+                     payment_type: Payment::PAYMENT_TYPE_REFUND,
+                     payment_status: Payment::PAYMENT_STATUS_ERROR,
+                     refunded_payment_govpay_id: wex_original_payment.govpay_id,
+                     associated_payment: wex_original_payment,
+                     account: registration.account,
+                     payment_amount: -failed_refund_amount)
+            end
+
+            it "records the refund the webhook reports" do
+              expect { run_service }.to change(
+                Payment.where(payment_type: Payment::PAYMENT_TYPE_REFUND,
+                              payment_status: Payment::PAYMENT_STATUS_SUCCESS), :count
+              ).by(1)
+            end
+
+            context "when the unsuccessful refund was for part of the payment" do
+              let(:failed_refund_amount) { 30 }
+
+              it "records the whole amount the webhook reports" do
+                run_service
+
+                expect(Payment.order(:id).last.payment_amount).to eq(-refunded_amount)
+              end
+            end
           end
 
           context "when a submitted refund follows an earlier successful one" do
