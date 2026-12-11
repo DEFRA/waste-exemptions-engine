@@ -2,12 +2,25 @@
 
 module WasteExemptionsEngine
   class PaymentStatusFormsController < FormsController
+    # Final statuses the GOV.UK Pay webhook can record on the payment
+    WEBHOOK_OUTCOMES = [Payment::PAYMENT_STATUS_SUCCESS, Payment::PAYMENT_STATUS_FAILED,
+                        Payment::PAYMENT_STATUS_CANCELLED].freeze
+
     def new
       return unless super(PaymentStatusForm, "payment_status_form")
 
       @payment = Payment.where(order: @transient_registration.order).order(:id).last
       # Set by PadlockPaymentJob when the payment could not be sent
-      respond_to_failed_send if @payment.payment_status == Payment::PAYMENT_STATUS_ERROR
+      return respond_to_failed_send if @payment.payment_status == Payment::PAYMENT_STATUS_ERROR
+      return unless WEBHOOK_OUTCOMES.include?(@payment.payment_status)
+
+      # The GOV.UK Pay webhook has recorded the outcome, so finish without waiting for "Get payment status"
+      @transient_registration.with_lock do
+        # A "Get payment status" click may have finished the payment first
+        return unless setup_checks_pass?
+
+        respond_to_recorded_outcome
+      end
     end
 
     def check
@@ -20,6 +33,9 @@ module WasteExemptionsEngine
                                                          .govpay_payment_status
 
       @transient_registration.with_lock do
+        # The status page may have finished the payment first, from the webhook's outcome
+        return unless setup_checks_pass?
+
         case GovpayPaymentDetailsService.payment_status(govpay_payment_status)
         when :success
           respond_to_successful_payment
@@ -52,6 +68,18 @@ module WasteExemptionsEngine
 
     def payment
       @payment ||= Payment.find_by!(payment_uuid: params[:uuid], order: @transient_registration.order)
+    end
+
+    def respond_to_recorded_outcome
+      action = GovpayPaymentDetailsService.payment_status(@payment.payment_status)
+
+      if action == :success
+        @transient_registration.next!
+        redirect_to_correct_form
+      else
+        form_error_message(action)
+        go_back
+      end
     end
 
     def respond_to_successful_payment

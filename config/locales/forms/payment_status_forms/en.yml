@@ -4,7 +4,7 @@ en:
       new:
         title: Open Padlock in Storm to process this payment
         heading: Open Padlock in Storm to process this payment
-        instructions: Once the payment has come through, click 'Get payment status' below.
+        instructions: This page will update when the payment has come through. You can also click 'Get payment status' below.
         sending_heading: Sending the payment to Padlock
         sending_instructions: This page will update when the PADLOCK panel opens in Storm DTA. This can take up to 30 seconds.
         check_button: Get payment status

@@ -10,6 +10,10 @@
       <h1 class="govuk-heading-l"><%= t(".sending_heading") %></h1>
       <p class="govuk-body"><%= t(".sending_instructions") %></p>
     <% else %>
+      <%# Reload to pick up the outcome once the GOV.UK Pay webhook has recorded it %>
+      <% content_for :page_scripts do %>
+        <meta http-equiv="refresh" content="5">
+      <% end %>
       <h1 class="govuk-heading-l"><%= t(".heading") %></h1>
       <p class="govuk-body"><%= t(".instructions") %></p>
     <% end %>
