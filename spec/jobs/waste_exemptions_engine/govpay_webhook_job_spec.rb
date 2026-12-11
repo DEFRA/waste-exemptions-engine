@@ -190,6 +190,17 @@ module WasteExemptionsEngine
           perform_now
           expect(Rails.logger).to have_received(:info).with(/Processed refund webhook for refund_id: 345, status:/)
         end
+
+        context "when there is nothing to record or update" do
+          let(:refund_service_result) { nil }
+
+          before { allow(Airbrake).to receive(:notify) }
+
+          it "does not notify Airbrake" do
+            perform_now
+            expect(Airbrake).not_to have_received(:notify)
+          end
+        end
       end
     end
   end
