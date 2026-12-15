@@ -103,6 +103,7 @@ module WasteExemptionsEngine
         # Runs this code if a payment is not found and a new one is created
         payment.payment_uuid = SecureRandom.uuid
         payment.date_time = Time.zone.now
+        payment.moto_payment = host_is_back_office
         Rails.logger.info "Creating new payment for order #{order.id}"
       end
     end
