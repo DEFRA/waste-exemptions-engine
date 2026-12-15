@@ -159,6 +159,10 @@ module WasteExemptionsEngine
               params: hash_including(moto: true)
             )
           end
+
+          it "records the payment as moto" do
+            expect(govpay_service.prepare_for_payment[:payment].moto_payment).to be true
+          end
         end
 
         context "when the request is from the front-office" do
@@ -173,6 +177,10 @@ module WasteExemptionsEngine
               path: anything,
               params: hash_not_including(moto: true)
             )
+          end
+
+          it "does not record the payment as moto" do
+            expect(govpay_service.prepare_for_payment[:payment].moto_payment).to be false
           end
         end
       end
