@@ -483,6 +483,11 @@ WasteExemptionsEngine::Engine.routes.draw do
                      to: "payment_status_forms#cancel",
                      as: "cancel",
                      on: :collection
+
+                get ":uuid/poll",
+                    to: "payment_status_forms#poll",
+                    as: "poll",
+                    on: :collection
               end
 
     resources :registration_received_pending_payment_forms,

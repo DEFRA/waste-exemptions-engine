@@ -1,32 +1,32 @@
 <%= render("waste_exemptions_engine/shared/error", error: flash[:error], details: flash[:error_details]) if flash[:error].present? %>
 
-<div class="govuk-grid-row">
+<%# payment_status.js reloads the page when the payment's status is no longer data-status %>
+<div class="govuk-grid-row" id="payment-status"
+     data-poll-url="<%= poll_payment_status_forms_path(token: @payment_status_form.token, uuid: @payment.payment_uuid) %>"
+     data-status="<%= @payment.payment_status %>">
   <div class="govuk-grid-column-two-thirds">
+    <%# Back office's application.scss animates the dots %>
     <% if @payment.payment_status == WasteExemptionsEngine::Payment::PAYMENT_STATUS_CREATED %>
-      <%# PadlockPaymentJob is still sending the payment: reload until it has finished %>
-      <% content_for :page_scripts do %>
-        <meta http-equiv="refresh" content="2">
-      <% end %>
+      <%# PadlockPaymentJob is still sending the payment %>
       <h1 class="govuk-heading-l"><%= t(".sending_heading") %></h1>
+      <p class="govuk-body"><%= t(".sending_status") %><span class="waiting-dots" aria-hidden="true">...</span></p>
       <p class="govuk-body"><%= t(".sending_instructions") %></p>
     <% else %>
-      <%# Reload to pick up the outcome once the GOV.UK Pay webhook has recorded it %>
-      <% content_for :page_scripts do %>
-        <meta http-equiv="refresh" content="5">
-      <% end %>
+      <%# Waiting for the GOV.UK Pay webhook to record the outcome %>
       <h1 class="govuk-heading-l"><%= t(".heading") %></h1>
+      <p class="govuk-body"><%= t(".status") %><span class="waiting-dots" aria-hidden="true">...</span></p>
       <p class="govuk-body"><%= t(".instructions") %></p>
     <% end %>
 
     <div class="govuk-button-group">
-      <% unless @payment.payment_status == WasteExemptionsEngine::Payment::PAYMENT_STATUS_CREATED %>
-        <%= button_to t(".check_button"),
-                      check_payment_status_forms_path(token: @payment_status_form.token, uuid: @payment.payment_uuid),
-                      class: "govuk-button" %>
-      <% end %>
+      <%= button_to t(".check_button"),
+                    check_payment_status_forms_path(token: @payment_status_form.token, uuid: @payment.payment_uuid),
+                    class: "govuk-button" %>
       <%= button_to t(".cancel_button"),
                     cancel_payment_status_forms_path(token: @payment_status_form.token, uuid: @payment.payment_uuid),
                     class: "govuk-button govuk-button--secondary" %>
     </div>
   </div>
 </div>
+
+<%= javascript_include_tag "waste_exemptions_engine/payment_status" %>

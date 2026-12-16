@@ -29,8 +29,54 @@ module WasteExemptionsEngine
       return respond_to_failed_send if payment.payment_status == Payment::PAYMENT_STATUS_ERROR
       return respond_to_payment_being_sent if payment.payment_status == Payment::PAYMENT_STATUS_CREATED
 
-      govpay_payment_status = GovpayPaymentDetailsService.new(payment_uuid: payment.payment_uuid, is_moto: true)
-                                                         .govpay_payment_status
+      respond_to_govpay_status
+    end
+
+    def cancel
+      return unless set_up_form(PaymentStatusForm, "payment_status_form", params[:token])
+      # GOV.UK Pay refuses to cancel a payment that has finished (expired, cancelled in the PADLOCK
+      # panel, or paid), so respond to what it says happened instead
+      return respond_to_govpay_status unless cancel_govpay_payment
+
+      payment.update(payment_status: Payment::PAYMENT_STATUS_CANCELLED)
+
+      form_error_message(:cancel)
+      go_back
+    end
+
+    # Polled by payment_status.js, which reloads the page when the status has changed
+    def poll
+      transient_registration = TransientRegistration.find_by!(token: params[:token])
+      payment = Payment.find_by!(payment_uuid: params[:uuid], order: Order.where(order_owner: transient_registration))
+
+      render json: { status: payment.payment_status }
+    end
+
+    private
+
+    def payment
+      @payment ||= Payment.find_by!(payment_uuid: params[:uuid], order: @transient_registration.order)
+    end
+
+    # No GOV.UK Pay payment yet if PadlockPaymentJob has not got that far
+    def cancel_govpay_payment
+      return true if payment.govpay_id.blank?
+
+      DefraRubyGovpay::API.new(host_is_back_office: true).send_request(
+        method: :post,
+        path: "/payments/#{payment.govpay_id}/cancel",
+        is_moto: true
+      )
+      true
+    rescue DefraRubyGovpay::GovpayApiError => e
+      Rails.logger.error "Error cancelling GOV.UK Pay payment for payment uuid #{payment.payment_uuid}: #{e.message}"
+      false
+    end
+
+    # Asks GOV.UK Pay for the payment's status and finishes the payment if it has an outcome
+    def respond_to_govpay_status
+      govpay_payment_status = fetch_govpay_payment_status
+      return respond_to_status_unavailable if govpay_payment_status.nil?
 
       @transient_registration.with_lock do
         # The status page may have finished the payment first, from the webhook's outcome
@@ -47,27 +93,11 @@ module WasteExemptionsEngine
       end
     end
 
-    def cancel
-      return unless set_up_form(PaymentStatusForm, "payment_status_form", params[:token])
-
-      # No GOV.UK Pay payment yet if PadlockPaymentJob has not got that far
-      if payment.govpay_id.present?
-        DefraRubyGovpay::API.new(host_is_back_office: true).send_request(
-          method: :post,
-          path: "/payments/#{payment.govpay_id}/cancel",
-          is_moto: true
-        )
-      end
-      payment.update(payment_status: Payment::PAYMENT_STATUS_CANCELLED)
-
-      form_error_message(:cancel)
-      go_back
-    end
-
-    private
-
-    def payment
-      @payment ||= Payment.find_by!(payment_uuid: params[:uuid], order: @transient_registration.order)
+    # Returns nil when GOV.UK Pay cannot be asked. GovpayPaymentDetailsService logs the error and notifies Airbrake
+    def fetch_govpay_payment_status
+      GovpayPaymentDetailsService.new(payment_uuid: payment.payment_uuid, is_moto: true).govpay_payment_status
+    rescue DefraRubyGovpay::GovpayApiError
+      nil
     end
 
     def respond_to_recorded_outcome
@@ -97,6 +127,12 @@ module WasteExemptionsEngine
     def respond_to_payment_being_sent
       flash[:error] = I18n.t(".waste_exemptions_engine.payment_status_forms.check.sending_title")
       flash[:error_details] = I18n.t(".waste_exemptions_engine.payment_status_forms.check.sending")
+      redirect_to_correct_form
+    end
+
+    def respond_to_status_unavailable
+      flash[:error] = I18n.t(".waste_exemptions_engine.payment_status_forms.check.status_unavailable_title")
+      flash[:error_details] = I18n.t(".waste_exemptions_engine.payment_status_forms.check.status_unavailable")
       redirect_to_correct_form
     end
 

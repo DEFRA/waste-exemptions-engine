@@ -4,9 +4,11 @@ en:
       new:
         title: Open Padlock in Storm to process this payment
         heading: Open Padlock in Storm to process this payment
-        instructions: This page will update when the payment has come through. You can also click 'Get payment status' below.
+        status: Checking for the payment
+        instructions: This page will update when it has come through. If it does not, select 'Get payment status'.
         sending_heading: Sending the payment to Padlock
-        sending_instructions: This page will update when the PADLOCK panel opens in Storm DTA. This can take up to 30 seconds.
+        sending_status: Opening the PADLOCK panel in Storm DTA
+        sending_instructions: This page will update when it opens. This can take up to 30 seconds. If it does not, select 'Get payment status'.
         check_button: Get payment status
         cancel_button: Cancel payment
       check:
@@ -16,3 +18,5 @@ en:
         sending: Wait for the PADLOCK panel to open in Storm DTA, then get the payment status again.
         send_failed_title: A problem with your payment
         send_failed: The payment could not be sent to Padlock. Make sure you are logged in to Storm DTA and on a call with the customer, then try again.
+        status_unavailable_title: The payment status could not be checked
+        status_unavailable: There was a problem getting the payment status from GOV.UK Pay. Try again in a few minutes.
