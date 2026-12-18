@@ -58,6 +58,10 @@ module WasteExemptionsEngine
       error: PAYMENT_STATUS_ERROR
     }
 
+    # Govpay gives a refund only three of the statuses above.
+    # https://docs.payments.service.gov.uk/refunding_payments/#check-the-status-of-a-refund
+    REFUND_STATUSES = [PAYMENT_STATUS_SUBMITTED, PAYMENT_STATUS_SUCCESS, PAYMENT_STATUS_ERROR].freeze
+
     belongs_to :order, optional: true
     belongs_to :account
     belongs_to :associated_payment, class_name: "Payment", optional: true
@@ -65,6 +69,7 @@ module WasteExemptionsEngine
     validates :payment_uuid, presence: true
     validates :payment_type, presence: true
     validates :payment_status, presence: true
+    validates :payment_status, inclusion: { in: REFUND_STATUSES }, if: :refund?
 
     def success?
       payment_status == PAYMENT_STATUS_SUCCESS

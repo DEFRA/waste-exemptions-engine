@@ -80,6 +80,7 @@ module WasteExemptionsEngine
             before do
               create(:payment,
                      payment_type: Payment::PAYMENT_TYPE_REFUND,
+                     payment_status: Payment::PAYMENT_STATUS_SUCCESS,
                      refunded_payment_govpay_id: wex_original_payment.govpay_id,
                      payment_amount: - wex_original_payment.payment_amount)
             end
