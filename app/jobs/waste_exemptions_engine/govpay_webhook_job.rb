@@ -29,7 +29,9 @@ module WasteExemptionsEngine
     end
 
     def process_refund_webhook(webhook_body)
+      # Nothing comes back when the refund exceeds what is left to refund, which is not an error.
       result = GovpayRefundWebhookHandler.run(webhook_body)
+      return if result.blank?
 
       Rails.logger.info "Processed refund webhook for refund_id: #{result[:id]}, status: #{result[:status]}"
     end
