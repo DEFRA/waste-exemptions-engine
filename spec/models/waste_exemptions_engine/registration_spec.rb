@@ -228,6 +228,14 @@ module WasteExemptionsEngine
         allow(WasteExemptionsEngine.configuration).to receive_messages(renewal_window_before_expiry_in_days: 28, renewal_window_after_expiry_in_days: 30)
       end
 
+      context "when there is no expiry date" do
+        let(:expires_on) { nil }
+
+        it "returns false" do
+          expect(registration).not_to be_in_renewal_window
+        end
+      end
+
       context "when the renewal period hasn't started yet" do
         let(:expires_on) { 50.days.from_now }
 

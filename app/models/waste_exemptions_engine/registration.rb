@@ -62,6 +62,8 @@ module WasteExemptionsEngine
     has_secure_token :unsubscribe_token
 
     def in_renewal_window?
+      return false if expires_on.blank?
+
       (expires_on - renewal_window_before_expiry_in_days.days) < Time.now &&
         !past_renewal_window?
     end
