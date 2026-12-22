@@ -11,7 +11,7 @@ module WasteExemptionsEngine
                       reference: "WEX123456",
                       contact_first_name: "Jo",
                       contact_last_name: "Bloggs",
-                      submitted_at: Date.new(2026, 9, 1),
+                      registered_on: Date.new(2026, 9, 1),
                       account:)
     end
     let(:account) { instance_double(Account, payments: [payment], orders: [order], charge_adjustments: []) }

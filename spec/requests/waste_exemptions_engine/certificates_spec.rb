@@ -66,6 +66,18 @@ module WasteExemptionsEngine
           end
         end
 
+        it "shows the date the registration became active as the date registered" do
+          registration.update(submitted_at: Date.new(2026, 1, 1))
+          registration.registration_exemptions.update_all(registered_on: Date.new(2026, 1, 20))
+
+          get_certificate
+
+          aggregate_failures do
+            expect(response.body).to include("20 January 2026")
+            expect(response.body).not_to include("1 January 2026")
+          end
+        end
+
         context "with a multisite registration" do
           let(:registration) do
             reg = create(:registration, :complete, contact_email: "contact@example.com")

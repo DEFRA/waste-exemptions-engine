@@ -11,7 +11,7 @@ module WasteExemptionsEngine
         reg_identifier: registration.reference,
         first_name: registration.contact_first_name,
         last_name: registration.contact_last_name,
-        date_registered: registration.submitted_at.to_date.to_fs(:day_month_year),
+        date_registered: registration.registered_on.to_date.to_fs(:day_month_year),
         date_paid: payment_date.to_date.to_fs(:day_month_year),
         payment_method: translate("payment_methods.#{latest_payment.payment_type}",
                                   default: latest_payment.payment_type.humanize),

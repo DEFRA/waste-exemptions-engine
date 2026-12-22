@@ -70,7 +70,7 @@
                     </tr>
                     <tr class="govuk-table__row">
                       <th class="govuk-table__header" scope="row"><%=t ".registration_details.registration_details.date_registered" %></th>
-                      <td class="govuk-table__cell"><%= @presenter.submitted_at.to_formatted_s(:day_month_year) %></td>
+                      <td class="govuk-table__cell"><%= @presenter.registered_on.to_formatted_s(:day_month_year) %></td>
                     </tr>
                     <tr class="govuk-table__row">
                       <th class="govuk-table__header" scope="row"><%=t ".registration_details.registration_details.expiry_date" %></th>

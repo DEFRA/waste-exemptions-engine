@@ -99,6 +99,11 @@ module WasteExemptionsEngine
     end
     # :nocov:
 
+    # Exemptions awaiting payment have no registration date yet
+    def registered_on
+      registration_exemptions.minimum(:registered_on) || submitted_at
+    end
+
     def deregistered?
       registration_exemptions.pluck(:state).excluding("ceased", "revoked").empty?
     end

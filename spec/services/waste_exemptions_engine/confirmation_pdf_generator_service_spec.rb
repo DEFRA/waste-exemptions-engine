@@ -6,13 +6,13 @@ module WasteExemptionsEngine
   RSpec.describe ConfirmationPdfGeneratorService do
     describe ".run" do
       it "generates and return a string containing PDF content with the confirmation information" do
-        registration = create(:registration, :complete)
+        registration = create(:registration, :complete, submitted_at: 10.days.ago)
 
         result = described_class.run(registration: registration)
 
         aggregate_failures do
           expect(result).to include_pdf_content(registration.reference)
-          expect(result).to include_pdf_content(registration.submitted_at.to_formatted_s(:day_month_year))
+          expect(result).to include_pdf_content(Date.current.to_formatted_s(:day_month_year))
           expect(result).to include_pdf_content("Limited company")
           expect(result).to include_pdf_content(registration.operator_name)
           expect(result).to include_pdf_content(registration.contact_phone)

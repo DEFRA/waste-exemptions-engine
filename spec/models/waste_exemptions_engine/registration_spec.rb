@@ -169,6 +169,22 @@ module WasteExemptionsEngine
       end
     end
 
+    describe "#registered_on" do
+      subject(:registration) { create(:registration, :complete, submitted_at: 10.days.ago) }
+
+      it "returns the earliest registration date of its exemptions" do
+        registration.registration_exemptions.first.update(registered_on: 3.days.ago)
+
+        expect(registration.registered_on).to eq 3.days.ago.to_date
+      end
+
+      it "returns the submission date when the exemptions have no registration date" do
+        registration.registration_exemptions.update_all(registered_on: nil)
+
+        expect(registration.registered_on).to eq 10.days.ago.to_date
+      end
+    end
+
     describe "#past_renewal_window?" do
       let(:registration_exemption) { build(:registration_exemption, expires_on: expires_on) }
 
