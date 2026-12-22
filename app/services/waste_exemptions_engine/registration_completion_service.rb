@@ -49,7 +49,10 @@ module WasteExemptionsEngine
 
     private
 
+    # When paying by bank transfer the exemptions stay pending until payment is received
     def activate_exemptions
+      return if @transient_registration.temp_payment_method == Payment::PAYMENT_TYPE_BANK_TRANSFER
+
       @transient_registration.transient_registration_exemptions.each(&:activate!)
     end
 

@@ -174,6 +174,16 @@ module WasteExemptionsEngine
 
             expect(ProofOfPaymentService).to have_received(:run).with(registration: instance_of(Registration))
           end
+
+          it "activates the registration from today" do
+            new_registration.update(exemptions: create_list(:exemption, 2))
+
+            run_service
+
+            expect(registration.registration_exemptions).to be_present.and all(
+              have_attributes(state: "active", registered_on: Date.current, expires_on: be_present)
+            )
+          end
         end
 
         context "when payment will be made by bank transfer" do
@@ -185,6 +195,37 @@ module WasteExemptionsEngine
             run_service
 
             expect(ProofOfPaymentService).not_to have_received(:run)
+          end
+        end
+
+        context "when a charged registration will be paid by bank transfer" do
+          let(:new_charged_registration) do
+            create(:new_charged_registration, :complete,
+                   exemptions: create_list(:exemption, 2),
+                   temp_payment_method: Payment::PAYMENT_TYPE_BANK_TRANSFER)
+          end
+
+          before { new_charged_registration.update(order: create(:order, :with_charge_detail)) }
+
+          it "leaves the registration pending without dates" do
+            run_service
+
+            expect(registration.registration_exemptions).to be_present.and all(
+              have_attributes(state: "pending", registered_on: nil, expires_on: nil)
+            )
+          end
+
+          context "with multiple sites" do
+            before { create(:transient_address, :site_address, transient_registration: new_charged_registration) }
+
+            it "leaves the exemptions pending at every site" do
+              run_service
+
+              aggregate_failures do
+                expect(registration.site_addresses.count).to eq(2)
+                expect(registration.site_addresses.flat_map(&:registration_exemptions).map(&:state).uniq).to eq(["pending"])
+              end
+            end
           end
         end
 
