@@ -5,12 +5,12 @@ http_interactions:
     uri: https://api.notifications.service.gov.uk/v2/notifications/email
     body:
       encoding: UTF-8
-      string: '{"email_address":"barbera.gibson@quitzon.example","template_id":"54d2b063-8180-452a-a10f-1ddaee96c996","personalisation":{"first_name":"Dallas","last_name":"Okuneva","account_number":"10014411","sort_code":"60-70-80","payment_due":"0.00","iban":"GB23
+      string: '{"reference":"WEX0123456","email_address":"ben_balistreri@toy.test","template_id":"685a7aad-61ec-4b5e-8b5e-533f0c2bceea","personalisation":{"first_name":"Franchesca","last_name":"Hessel","account_number":"10014411","sort_code":"60-70-80","payment_due":"0.00","iban":"GB23
         NWBK 607080 10014411","swiftbic":"NWBK GB2L","currency":"Sterling","reg_identifier":"WEX0123456","date_registered":"23
         September 2026","exemption_breakdown":"* U1 Using waste in construction: £435.96"}}'
     headers:
       User-Agent:
-      - NOTIFY-API-RUBY-CLIENT/6.4.0
+      - NOTIFY-API-RUBY-CLIENT/6.5.1
       Content-Type:
       - application/json
       Authorization:
@@ -27,13 +27,13 @@ http_interactions:
       Content-Type:
       - application/json
       Content-Length:
-      - '1798'
+      - '2010'
       Connection:
       - keep-alive
       Date:
-      - Wed, 23 Sep 2026 08:46:47 GMT
+      - Tue, 22 Dec 2026 17:25:37 GMT
       X-B3-Spanid:
-      - self-c23f8fa1e71b3ece
+      - self-5d5df6d59c428d82
       Server:
       - gunicorn
       Access-Control-Allow-Origin:
@@ -53,35 +53,37 @@ http_interactions:
       Cache-Control:
       - no-store, no-cache, private, must-revalidate
       X-B3-Traceid:
-      - SEOqGOuPN9niIS8scSS1u_siyyYfrpE_0lNFkPDNRl8Yxr3uJH45yA==
+      - SRmVtcfPghx9os_clwpPsehVNSVUT82_fHCKUSzNDiDMz2Qo6FrLXg==
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 1c30988915fb51591452fc237b980ba4.cloudfront.net (CloudFront)
+      - 1.1 aac25d9e9d87a35ba758411354def446.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
       - LHR3-P4
       X-Amz-Cf-Id:
-      - SEOqGOuPN9niIS8scSS1u_siyyYfrpE_0lNFkPDNRl8Yxr3uJH45yA==
+      - SRmVtcfPghx9os_clwpPsehVNSVUT82_fHCKUSzNDiDMz2Qo6FrLXg==
     body:
       encoding: UTF-8
-      string: '{"content":{"body":"#Registration number: WEX0123456\r\n\r\n#Date registered:
-        23 September 2026\r\n\r\nDear Dallas Okuneva,\r\n\r\n#You need to pay for
-        your waste exemption registration.\r\n\r\n#We cannot send proof of your registration
-        until we receive your payment.\r\n\r\n#How to pay\r\n\r\nPay by bank transfer
-        using the details below.\r\n\r\nAccount name: Environment Agency\r\nAccount
+      string: '{"content":{"body":"Registration number: WEX0123456\r\n\r\nDate registered:
+        23 September 2026\r\n\r\nDear Franchesca Hessel,\r\n\r\nThank you for submitting
+        your waste exemption registration details reference number: WEX0123456\r\n\r\n#Payment
+        is now due\r\n\r\nYour exemptions will be registered and will appear on the
+        public register when payment has been received.  \r\n\r\n#Pay by bank transfer\r\n\r\nUse
+        these details to pay by bank transfer:\r\n\r\nAccount name: Environment Agency\r\nAccount
         number: 10014411\r\nSort code: 60-70-80\r\nPayment reference: WEX0123456\r\nPayment
         due: \u00a30.00\r\n\r\n#Overseas payments\r\n\r\nIBAN: GB23 NWBK 607080 10014411\r\nSWIFT
-        / BIC: NWBK GB2L\r\nCurrency: Sterling\r\n\r\n#After you''ve paid\r\n\r\nYou
-        need to email us to confirm your payment so we can match it to your registration.\r\n\r\nEmail:
-        ea_fsc_ar@gov.sscl.com\r\n\r\nInclude:\r\n\r\n- the date you paid\r\n- the
-        amount you paid\r\n- your payment reference WEX0123456\r\n\r\nAllow 5 working
-        days for us to process your payment and match it to your registration.\r\n\r\n#Breakdown
-        of charges\r\n\r\n* U1 Using waste in construction: \u00a3435.96\r\n\r\nTotal
-        due: \u00a30.00\r\n\r\n#Contact us\r\n\r\nIf you need more help, call the
-        Environment Agency 03708 506506.\r\n\r\nThis is an automated email. Do not
-        reply to this message.","from_email":"waste.exemptions@notifications.service.gov.uk","one_click_unsubscribe_url":null,"subject":"Your
-        recent waste exemption registration"},"id":"ee79d579-33aa-4886-97e1-0d142a56024a","reference":null,"sanitised_content":{},"scheduled_for":null,"template":{"id":"54d2b063-8180-452a-a10f-1ddaee96c996","uri":"https://api.notifications.service.gov.uk/services/367ec8d8-ae34-4e85-bb3e-870659f93c43/templates/54d2b063-8180-452a-a10f-1ddaee96c996","version":3},"uri":"https://api.notifications.service.gov.uk/v2/notifications/ee79d579-33aa-4886-97e1-0d142a56024a"}
+        / BIC: NWBK GB2L\r\nCurrency: Sterling\r\n\r\n#Email us to confirm payment\r\n\r\nYou
+        need to do this so we can match your payment to your registration.\r\n\r\nEmail:
+        ea_fsc_ar@gov.sscl.com\r\n\r\nInclude these details:\r\n\r\n- the date you
+        paid\r\n- the amount you paid\r\n- your payment reference WEX0123456\r\n\r\nAllow
+        5 working days for us to process your payment. We''ll then send proof of your
+        registration.\r\n\r\nYour exemptions are not registered until payment has
+        been processed. \r\n\r\n\r\n#Breakdown of charges\r\n\r\n* U1 Using waste
+        in construction: \u00a3435.96\r\n\r\nTotal due: \u00a30.00\r\n\r\n#Contact
+        us\r\n\r\nIf you need help, call the Environment Agency 03708 506506.\r\n\r\nThis
+        is an automated email. Do not reply to this message.","from_email":"waste.exemptions@notifications.service.gov.uk","one_click_unsubscribe_url":null,"subject":"Payment
+        is due for your WEX registration"},"id":"8596e1b2-c036-46d5-bc53-af8c422db171","reference":"WEX0123456","sanitised_content":{},"scheduled_for":null,"template":{"id":"685a7aad-61ec-4b5e-8b5e-533f0c2bceea","uri":"https://api.notifications.service.gov.uk/services/367ec8d8-ae34-4e85-bb3e-870659f93c43/templates/685a7aad-61ec-4b5e-8b5e-533f0c2bceea","version":7},"uri":"https://api.notifications.service.gov.uk/v2/notifications/8596e1b2-c036-46d5-bc53-af8c422db171"}
 
         '
-  recorded_at: Wed, 23 Sep 2026 08:46:47 GMT
-recorded_with: VCR 6.4.0
+  recorded_at: Tue, 22 Dec 2026 17:25:37 GMT
+recorded_with: VCR 6.4.1

@@ -62,7 +62,7 @@ module WasteExemptionsEngine
             aggregate_failures do
               expect(response).to be_a(Notifications::Client::ResponseNotification)
               expect(response.template["id"]).to eq(NotificationTemplates::BREAKDOWN_OF_CHARGES_EMAIL)
-              expect(response.content["subject"]).to eq("Your recent waste exemption registration")
+              expect(response.content["subject"]).to eq("Payment is due for your WEX registration")
               expect(response.content["body"]).to include(reference, breakdown)
               expect(response.content["body"]).to include("IBAN: GB23", "SWIFT / BIC: NWBK GB2L")
             end
