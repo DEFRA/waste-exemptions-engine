@@ -19,7 +19,8 @@ en:
       create:
         padlock_error_title: A problem with your payment
         padlock_error: The payment could not be sent to Padlock. Please try again or select a different payment method.
-        padlock_agent_not_found: No Storm user was found for %{email}. Sign in to the back office with the email address you use for Storm, or ask for a Storm account, then try again.
+        padlock_agent_not_found_title: You are not logged in to your account
+        padlock_agent_not_found: There is no Storm account linked to this back office account.
   activemodel:
     errors:
       models:

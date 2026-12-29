@@ -70,6 +70,42 @@ module WasteExemptionsEngine
         expect(response.code).to eq(status_code.to_s)
       end
 
+      context "when the payment cannot be sent to Padlock" do
+        let(:padlock_payment_service) { instance_double(PadlockPaymentService) }
+        let(:user) { double("user", email: "agent@example.com") } # rubocop:disable RSpec/VerifiedDoubles
+
+        before do
+          allow(WasteExemptionsEngine.configuration).to receive(:host_is_back_office?).and_return(true)
+          allow(FeatureToggle).to receive(:active?).and_call_original
+          allow(FeatureToggle).to receive(:active?).with(:enable_padlock_payments).and_return(true)
+          allow_any_instance_of(PaymentSummaryFormsController).to receive(:current_user).and_return(user) # rubocop:disable RSpec/AnyInstance
+          allow(PadlockPaymentService).to receive(:new).and_return(padlock_payment_service)
+          allow(padlock_payment_service).to receive(:prepare).and_raise(error)
+
+          post request_path, params: request_body
+        end
+
+        context "when there is no Storm account for the agent" do
+          let(:error) { PadlockPaymentService::AgentNotFoundError }
+
+          it { expect(response).to redirect_to(new_payment_summary_form_path(form.token)) }
+          it { expect(flash[:error]).to eq("You are not logged in to your account") }
+          it { expect(flash[:error_details]).to eq("There is no Storm account linked to this back office account.") }
+        end
+
+        context "when there is any other error" do
+          let(:error) { StandardError }
+
+          it { expect(response).to redirect_to(new_payment_summary_form_path(form.token)) }
+          it { expect(flash[:error]).to eq("A problem with your payment") }
+
+          it "shows the general Padlock error" do
+            expect(flash[:error_details])
+              .to eq("The payment could not be sent to Padlock. Please try again or select a different payment method.")
+          end
+        end
+      end
+
       context "when submitting invalid data" do
         let(:invalid_request_body) do
           {
