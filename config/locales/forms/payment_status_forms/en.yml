@@ -6,9 +6,8 @@ en:
         heading: Open Padlock in Storm to process this payment
         status: Checking for the payment
         instructions: This page will update when it has come through. If it does not, select 'Get payment status'.
-        sending_heading: Sending the payment to Padlock
-        sending_status: Opening the PADLOCK panel in Storm DTA
-        sending_instructions: This page will update when it opens. This can take up to 30 seconds. If it does not, select 'Get payment status'.
+        sending_heading: Opening Padlock to take payment
+        sending_instructions: This page will update when the Padlock panel opens in Storm. This can take up to 30 seconds. If it does not, select 'Get payment status'.
         check_button: Get payment status
         cancel_button: Cancel payment
       check:

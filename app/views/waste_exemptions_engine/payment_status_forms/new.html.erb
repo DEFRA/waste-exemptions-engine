@@ -9,7 +9,6 @@
     <% if @payment.payment_status == WasteExemptionsEngine::Payment::PAYMENT_STATUS_CREATED %>
       <%# PadlockPaymentJob is still sending the payment %>
       <h1 class="govuk-heading-l"><%= t(".sending_heading") %></h1>
-      <p class="govuk-body"><%= t(".sending_status") %><span class="waiting-dots" aria-hidden="true">...</span></p>
       <p class="govuk-body"><%= t(".sending_instructions") %></p>
     <% else %>
       <%# Waiting for the GOV.UK Pay webhook to record the outcome %>
