@@ -7,7 +7,7 @@ en:
         status: Checking for the payment
         instructions: This page will update when it has come through. If it does not, select 'Get payment status'.
         sending_heading: Opening Padlock to take payment
-        sending_instructions: This page will update when the Padlock panel opens in Storm. This can take up to 30 seconds. If it does not, select 'Get payment status'.
+        sending_instructions: This page will update when the Padlock panel opens in Storm. This can take up to 30 seconds.
         check_button: Get payment status
         cancel_button: Cancel payment
       check:
