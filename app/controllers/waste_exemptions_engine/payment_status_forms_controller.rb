@@ -151,8 +151,8 @@ module WasteExemptionsEngine
     end
 
     def form_error_message(action)
-      flash[:error] = I18n.t(".waste_exemptions_engine.govpay_forms.#{action}.message_title")
-      flash[:error_details] = I18n.t(".waste_exemptions_engine.govpay_forms.#{action}.message")
+      flash[:error] = I18n.t(".waste_exemptions_engine.payment_status_forms.#{action}.message_title")
+      flash[:error_details] = I18n.t(".waste_exemptions_engine.payment_status_forms.#{action}.message")
     end
   end
 end

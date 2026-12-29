@@ -18,3 +18,12 @@ en:
         send_failed: You must be logged in to Storm and on a call with the customer to take payment.
         status_unavailable_title: The payment status could not be checked
         status_unavailable: There was a problem getting the payment status from GOV.UK Pay. Try again in a few minutes.
+      cancel:
+        message_title: Payment has been cancelled
+        message: Try again or use a different payment method.
+      error:
+        message_title: A problem with your payment
+        message: An error has occurred and your payment has not been processed. Please try again or select a different payment method.
+      failure:
+        message_title: A problem with your payment
+        message: Your payment has been refused. Please try again or select a different payment method.
