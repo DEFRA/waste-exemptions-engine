@@ -25,5 +25,5 @@ en:
         message_title: A problem with your payment
         message: An error has occurred and your payment has not been processed. Please try again or select a different payment method.
       failure:
-        message_title: A problem with your payment
-        message: Your payment has been refused. Please try again or select a different payment method.
+        message_title: Payment has been refused
+        message: Try again or use a different payment method.

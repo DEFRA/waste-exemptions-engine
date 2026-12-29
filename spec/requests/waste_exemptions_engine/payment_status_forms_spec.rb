@@ -40,8 +40,8 @@ module WasteExemptionsEngine
         let(:govpay_payment_status) { "failed" }
 
         it_behaves_like "returns to payment summary with an error",
-                        "A problem with your payment",
-                        "Your payment has been refused. Please try again or select a different payment method."
+                        "Payment has been refused",
+                        "Try again or use a different payment method."
       end
 
       context "when GOV.UK Pay reports an error" do
