@@ -2,10 +2,9 @@ en:
   waste_exemptions_engine:
     payment_status_forms:
       new:
-        title: Open Padlock in Storm to process this payment
-        heading: Open Padlock in Storm to process this payment
-        status: Checking for the payment
-        instructions: This page will update when it has come through. If it does not, select 'Get payment status'.
+        title: Open Padlock to take payment
+        heading: Open Padlock to take payment
+        instructions: When you've authorised the payment in Padlock, this page will update or you can select 'Get payment status'.
         sending_heading: Opening Padlock to take payment
         sending_instructions: This page will update when the Padlock panel opens in Storm. This can take up to 30 seconds.
         check_button: Get payment status

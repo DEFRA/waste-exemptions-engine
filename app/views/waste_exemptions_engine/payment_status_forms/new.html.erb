@@ -5,7 +5,6 @@
      data-poll-url="<%= poll_payment_status_forms_path(token: @payment_status_form.token, uuid: @payment.payment_uuid) %>"
      data-status="<%= @payment.payment_status %>">
   <div class="govuk-grid-column-two-thirds">
-    <%# Back office's application.scss animates the dots %>
     <% if @payment.payment_status == WasteExemptionsEngine::Payment::PAYMENT_STATUS_CREATED %>
       <%# PadlockPaymentJob is still sending the payment %>
       <h1 class="govuk-heading-l"><%= t(".sending_heading") %></h1>
@@ -13,7 +12,6 @@
     <% else %>
       <%# Waiting for the GOV.UK Pay webhook to record the outcome %>
       <h1 class="govuk-heading-l"><%= t(".heading") %></h1>
-      <p class="govuk-body"><%= t(".status") %><span class="waiting-dots" aria-hidden="true">...</span></p>
       <p class="govuk-body"><%= t(".instructions") %></p>
     <% end %>
 
