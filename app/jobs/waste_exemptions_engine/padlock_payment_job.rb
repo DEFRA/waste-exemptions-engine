@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 
 module WasteExemptionsEngine
-  # Creates the GOV.UK Pay payment and sends it to Padlock, which can take half a minute,
-  # so the agent does not wait for it. The status page shows "sending" while the payment is
-  # still "created", and reads the outcome from the status this job sets.
   class PadlockPaymentJob < ApplicationJob
     def perform(payment_uuid:, user_id:)
       payment = Payment.find_by!(payment_uuid:)
