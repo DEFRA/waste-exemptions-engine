@@ -71,6 +71,12 @@
         max_chars: 500
       %>
 
+      <% if WasteExemptionsEngine::FeatureToggle.active?(:enable_interactive_map) %>
+        <p class="govuk-body">
+          <%= link_to(t(".map_survey_link_text"), t(".map_survey_link_url"), target: "_blank", rel: "noopener noreferrer") %> <%= t(".map_survey_link_hint") %>
+        </p>
+      <% end %>
+
       <% if is_multisite %>
         <p class="govuk-body" style="color: #d4351c;">
           <%= t(".continue_instruction") %>

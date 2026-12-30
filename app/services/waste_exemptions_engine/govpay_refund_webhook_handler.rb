@@ -11,7 +11,7 @@ module WasteExemptionsEngine
 
       unless -refunded_amount < max_refundable
         Rails.logger.warn "Webhook refund amount #{webhook_refund_amount} " \
-                          "minus previous total refund amount #{amount_already_refunded} exceeds maximum " \
+                          "minus previous total refund amount #{amount_refunded_or_pending} exceeds maximum " \
                           "refundable amount #{max_refundable} on payment #{@original_payment.govpay_id}"
         return
       end
@@ -57,12 +57,14 @@ module WasteExemptionsEngine
     end
 
     def max_refundable
-      @max_refundable ||= original_payment.payment_amount + amount_already_refunded
+      @max_refundable ||= original_payment.payment_amount + amount_refunded_or_pending
     end
 
-    def amount_already_refunded
-      @amount_already_refunded ||= Payment.where(
+    # An unsuccessful refund took no money, so it must not count towards what has been refunded.
+    def amount_refunded_or_pending
+      @amount_refunded_or_pending ||= Payment.where(
         payment_type: Payment::PAYMENT_TYPE_REFUND,
+        payment_status: [Payment::PAYMENT_STATUS_SUCCESS, Payment::PAYMENT_STATUS_SUBMITTED],
         refunded_payment_govpay_id: govpay_payment_id
       ).sum(&:payment_amount)
     end
@@ -70,7 +72,7 @@ module WasteExemptionsEngine
     def refunded_amount
       # The amount_submitted from the webhook body minus all refund amounts
       # previously recorded (refund amounts are negative)
-      @refunded_amount ||= webhook_refund_amount + amount_already_refunded
+      @refunded_amount ||= webhook_refund_amount + amount_refunded_or_pending
     end
 
     def create_refund

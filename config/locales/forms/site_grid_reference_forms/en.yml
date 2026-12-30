@@ -21,6 +21,9 @@ en:
         how_to_use_map: How to use the map
         map_instruction_mouse: If using a mouse, click on a point to update the location.
         map_instruction_keyboard: If using a keyboard, navigate to the point, centering the crosshair at the location and press enter.
+        map_survey_link_text: Was it easy to use the map? Let us know.
+        map_survey_link_url: https://defragroup.eu.qualtrics.com/jfe/form/SV_9mLP85WB0tU9tWe
+        map_survey_link_hint: (opens in new tab)
   activemodel:
     errors:
       models:

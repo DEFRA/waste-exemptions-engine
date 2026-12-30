@@ -221,6 +221,7 @@ module WasteExemptionsEngine
         it_behaves_like "updates contact details"
         it_behaves_like "updates contact address details"
         it_behaves_like "deletes the transient registration"
+
         it { expect { run_service }.to change { registration.versions.count }.by(2) }
       end
     end
