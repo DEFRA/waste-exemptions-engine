@@ -354,7 +354,7 @@ GEM
       afm (>= 0.2.1, < 2)
       hashery (~> 2.0)
       ttfunk
-    pg (1.7.0)
+    pg (1.7.1)
     phonelib (0.11.0)
     pp (0.6.4)
       prettyprint
