@@ -29,19 +29,17 @@
 
       <p class="govuk-body"><%= t(".paragraph_1") %></p>
 
-      <% if WasteExemptionsEngine::FeatureToggle.active?(:enable_reg_reform_content) %>
-        <h2 class="govuk-heading-m"><%= t(".reg_reform.heading") %></h2>
+      <h2 class="govuk-heading-m"><%= t(".reg_reform.heading") %></h2>
 
-        <p class="govuk-body"><%= t(".reg_reform.paragraph") %></p>
+      <p class="govuk-body"><%= t(".reg_reform.paragraph") %></p>
 
-        <p class="govuk-body">
-          <%= t(".reg_reform.read_more_html",
-                link: link_to(t("waste_exemptions_engine.shared.reg_reform.link_text"),
-                              reg_reform_link_url,
-                              target: "_blank",
-                              rel: "noopener noreferrer")) %>
-        </p>
-      <% end %>
+      <p class="govuk-body">
+        <%= t(".reg_reform.read_more_html",
+              link: link_to(t("waste_exemptions_engine.shared.reg_reform.link_text"),
+                            reg_reform_link_url,
+                            target: "_blank",
+                            rel: "noopener noreferrer")) %>
+      </p>
 
       <p class="govuk-body"><%= link_to(t(".survey_link_text"), t("layouts.application.feedback_url"), target: "_blank") %> <%= t(".survey_link_hint") %></p>
     <% end %>
