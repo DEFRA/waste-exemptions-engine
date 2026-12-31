@@ -19,9 +19,10 @@
       <% end %>
 
       <% if exemptions.any? { |exemption| exemption_due_to_be_withdrawn?(exemption) } %>
+        <p class="govuk-body"><%= t(".reg_reform.withdrawal") %></p>
         <p class="govuk-body">
-          <%= t(".reg_reform_withdrawal_html",
-                link: link_to(t("waste_exemptions_engine.shared.reg_reform.link_text"),
+          <%= t(".reg_reform.read_about_html",
+                link: link_to(t(".reg_reform.link_text"),
                               reg_reform_link_url,
                               target: "_blank",
                               rel: "noopener noreferrer")) %>

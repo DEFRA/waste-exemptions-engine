@@ -14,11 +14,28 @@ module WasteExemptionsEngine
 
     describe "regulatory reform content" do
       let(:form) { build(:activity_exemptions_form) }
+      let(:exemption) { create(:exemption, code:, waste_activity: create(:waste_activity)) }
+      let(:code) { "U2" }
+      let(:withdrawn_text) { "#{code} exemption is being withdrawn." }
 
-      before { get "/waste_exemptions_engine/#{form.token}/select-waste-exemptions" }
+      before do
+        form.transient_registration.update(temp_waste_activities: [exemption.waste_activity_id])
+
+        get "/waste_exemptions_engine/#{form.token}/select-waste-exemptions"
+      end
 
       it "displays the record keeping banner" do
         expect(response.body).to include("You must keep a record of all your waste activity.")
+      end
+
+      it "does not display the withdrawn content for other exemptions" do
+        expect(response.body).not_to include(withdrawn_text)
+      end
+
+      context "when the exemption is being withdrawn" do
+        let(:code) { "T8" }
+
+        it { expect(response.body).to include(withdrawn_text) }
       end
     end
 
