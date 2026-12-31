@@ -2,6 +2,10 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+    <% if @activity_exemptions_form.errors.empty? %>
+      <%= render("waste_exemptions_engine/shared/record_keeping_banner") %>
+    <% end %>
+
     <%= form_for @activity_exemptions_form do |f| %>
       <%= render partial: "waste_exemptions_engine/shared/error_summary", locals: { f: f } %>
 
