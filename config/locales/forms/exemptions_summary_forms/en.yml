@@ -5,6 +5,8 @@ en:
         title: "Your exemptions and charges"
         heading: "How your charges are calculated"
         description: "(d) indicates a discounted charge"
+        reg_reform_refunds_html: "Read %{link} to find out about pro-rata refunds for U16, T8 and T9 exemptions."
+        reg_reform_link_text: "New rules and conditions"
         item_heading: "Item"
         exemption_heading: "Exemption"
         charge_heading: "Charge"

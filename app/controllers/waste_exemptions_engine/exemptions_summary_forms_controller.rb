@@ -2,6 +2,7 @@
 
 module WasteExemptionsEngine
   class ExemptionsSummaryFormsController < FormsController
+    helper ActivityExemptionsFormsHelper
     helper FinanceDetailsHelper
     def new
       return unless super(ExemptionsSummaryForm, "exemptions_summary_form")
