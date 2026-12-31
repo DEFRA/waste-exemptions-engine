@@ -37,6 +37,9 @@
                     }, exemption.id, nil %>
                   <%= f.label "checkbox-#{exemption.code}", class: "govuk-label govuk-checkboxes__label" do %>
                   <span class="govuk-!-font-weight-bold"><%= exemption.code %> <%= exemption.summary %></span>
+                  <% if exemption_has_new_conditions?(exemption) %>
+                    <br><%= t(".reg_reform_new_conditions", exemption_code: exemption.code) %>
+                  <% end %>
                   <br><%= t(".see") %> <%= link_to t(".exemption_link_name", exemption_code: exemption.code), exemption.url, target: "_blank" %> <%= t(".opens_in_new_window") %>.
                   <br><strong><%= exemption_charge_display(exemption) %><%= " (F)" if farming_exemption?(exemption) %></strong>
                   <% if exemption_due_to_be_withdrawn?(exemption) %>

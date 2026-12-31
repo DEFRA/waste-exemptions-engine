@@ -17,6 +17,7 @@ module WasteExemptionsEngine
       let(:exemption) { create(:exemption, code:, waste_activity: create(:waste_activity)) }
       let(:code) { "U2" }
       let(:withdrawn_text) { "#{code} exemption is being withdrawn." }
+      let(:new_conditions_text) { "You must comply with new #{code} exemption conditions by 6 July 2027" }
 
       before do
         form.transient_registration.update(temp_waste_activities: [exemption.waste_activity_id])
@@ -28,14 +29,26 @@ module WasteExemptionsEngine
         expect(response.body).to include("You must keep a record of all your waste activity.")
       end
 
-      it "does not display the withdrawn content for other exemptions" do
-        expect(response.body).not_to include(withdrawn_text)
+      it "does not display the withdrawn or new conditions content for other exemptions" do
+        expect(response.body).not_to include(withdrawn_text, new_conditions_text)
       end
 
       context "when the exemption is being withdrawn" do
         let(:code) { "T8" }
 
-        it { expect(response.body).to include(withdrawn_text) }
+        it "only displays the withdrawn content", :aggregate_failures do
+          expect(response.body).to include(withdrawn_text)
+          expect(response.body).not_to include(new_conditions_text)
+        end
+      end
+
+      context "when the exemption has new conditions" do
+        let(:code) { "T12" }
+
+        it "only displays the new conditions content", :aggregate_failures do
+          expect(response.body).to include(new_conditions_text)
+          expect(response.body).not_to include(withdrawn_text)
+        end
       end
     end
 

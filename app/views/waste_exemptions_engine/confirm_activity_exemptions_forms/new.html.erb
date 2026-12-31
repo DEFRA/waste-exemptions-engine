@@ -18,8 +18,18 @@
         <p class="govuk-body govuk-!-font-weight-bold"><%= exemption.code %> <%= exemption.summary %></p>
       <% end %>
 
-      <% if exemptions.any? { |exemption| exemption_due_to_be_withdrawn?(exemption) } %>
+      <% any_withdrawn = exemptions.any? { |exemption| exemption_due_to_be_withdrawn?(exemption) } %>
+      <% any_new_conditions = exemptions.any? { |exemption| exemption_has_new_conditions?(exemption) } %>
+
+      <% if any_withdrawn %>
         <p class="govuk-body"><%= t(".reg_reform.withdrawal") %></p>
+      <% end %>
+
+      <% if any_new_conditions %>
+        <p class="govuk-body"><%= t(".reg_reform.new_conditions") %></p>
+      <% end %>
+
+      <% if any_withdrawn || any_new_conditions %>
         <p class="govuk-body">
           <%= t(".reg_reform.read_about_html",
                 link: link_to(t(".reg_reform.link_text"),
