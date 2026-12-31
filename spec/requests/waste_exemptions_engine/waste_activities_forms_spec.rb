@@ -15,6 +15,23 @@ module WasteExemptionsEngine
       let(:invalid_form_data) { [{ temp_waste_activities: nil }] }
     end
 
+    describe "new rules banner" do
+      let(:form) { build(:waste_activities_form) }
+      let(:path) { "/waste_exemptions_engine/#{form.token}/select-waste-activities" }
+
+      it "is displayed" do
+        get path
+
+        expect(response.body).to include("You must follow", "New rules and conditions for waste exemptions")
+      end
+
+      it "is not displayed alongside validation errors" do
+        post path, params: { waste_activities_form: { temp_waste_activities: nil } }
+
+        expect(response.body).not_to include("govuk-notification-banner")
+      end
+    end
+
     context "when adding waste_activities in the new charged registration flow" do
       let(:waste_activities_form) { build(:new_charged_registration_flow_waste_activities_form) }
 
