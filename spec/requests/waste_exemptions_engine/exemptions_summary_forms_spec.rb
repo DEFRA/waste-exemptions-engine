@@ -22,8 +22,31 @@ module WasteExemptionsEngine
       end
 
       it "returns W3C valid HTML content", :vcr, :ignore_hidden_autocomplete do
+        form.transient_registration.update(exemptions: [create(:exemption, code: "U16", band: create(:band))])
+
         get request_path
         expect(response.body).to have_valid_html
+      end
+
+      describe "refunds content" do
+        let(:refunds_text) { "pro-rata refunds for U16, T8 and T9 exemptions" }
+
+        before do
+          form.transient_registration.update(exemptions: [create(:exemption, code:, band: create(:band))])
+          get request_path
+        end
+
+        context "when a withdrawn exemption is selected" do
+          let(:code) { "U16" }
+
+          it { expect(response.body).to include(refunds_text) }
+        end
+
+        context "when no withdrawn exemptions are selected" do
+          let(:code) { "U1" }
+
+          it { expect(response.body).not_to include(refunds_text) }
+        end
       end
 
       context "with a farm bucket" do

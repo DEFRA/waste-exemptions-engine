@@ -5,6 +5,13 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <h1 class="govuk-heading-l"><%= t(".heading") %></h1>
+
+    <% if @exemptions_summary_form.exemptions.any? { |exemption| exemption_due_to_be_withdrawn?(exemption) } %>
+      <p class="govuk-body">
+        <%= t(".reg_reform_refunds_html", link: link_to(t(".reg_reform_link_text"), reg_reform_link_url)) %>
+      </p>
+    <% end %>
+
     <p class="govuk-body" id="charges-legend"><%= t(".description") %></p>
 
     <table class="govuk-table" aria-describedby="charges-legend">

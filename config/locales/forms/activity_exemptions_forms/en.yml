@@ -9,7 +9,9 @@ en:
         see: See
         opens_in_new_window: (opens in a new window)
         exemption_link_name: "%{exemption_code} guidance"
-        reg_reform_withdrawal_html: "%{exemption_code} exemption is due to be withdrawn.<br>Read %{link} (opens in a new window)"
+        reg_reform_withdrawal_html: "%{exemption_code} exemption is being withdrawn.<br>Find out about %{link} (opens in a new window)"
+        reg_reform_link_text: new rules and conditions
+        reg_reform_new_conditions: You must comply with new %{exemption_code} exemption conditions by 6 July 2027
         charges_shown_in_full: Compliance charges are shown in full.
         discounted_charges_in_brackets: Discounted charges are shown in brackets.
         farming_exemption_indicator: (F) means it is on a list of common farming exemptions.

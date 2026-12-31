@@ -2,6 +2,10 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+    <% if @confirm_activity_exemptions_form.errors.empty? %>
+      <%= render("waste_exemptions_engine/shared/record_keeping_banner") %>
+    <% end %>
+
     <%= form_for @confirm_activity_exemptions_form do |f| %>
       <%= render partial: "waste_exemptions_engine/shared/error_summary", locals: { f: f } %>
 
@@ -14,10 +18,21 @@
         <p class="govuk-body govuk-!-font-weight-bold"><%= exemption.code %> <%= exemption.summary %></p>
       <% end %>
 
-      <% if WasteExemptionsEngine::FeatureToggle.active?(:enable_reg_reform_content) && exemptions.any? { |exemption| exemption_due_to_be_withdrawn?(exemption) } %>
+      <% any_withdrawn = exemptions.any? { |exemption| exemption_due_to_be_withdrawn?(exemption) } %>
+      <% any_new_conditions = exemptions.any? { |exemption| exemption_has_new_conditions?(exemption) } %>
+
+      <% if any_withdrawn %>
+        <p class="govuk-body"><%= t(".reg_reform.withdrawal") %></p>
+      <% end %>
+
+      <% if any_new_conditions %>
+        <p class="govuk-body"><%= t(".reg_reform.new_conditions") %></p>
+      <% end %>
+
+      <% if any_withdrawn || any_new_conditions %>
         <p class="govuk-body">
-          <%= t(".reg_reform_withdrawal_html",
-                link: link_to(t("waste_exemptions_engine.shared.reg_reform.link_text"),
+          <%= t(".reg_reform.read_about_html",
+                link: link_to(t(".reg_reform.link_text"),
                               reg_reform_link_url,
                               target: "_blank",
                               rel: "noopener noreferrer")) %>

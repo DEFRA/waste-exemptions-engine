@@ -26,6 +26,10 @@ en:
           other: "%{count} addresses found"
       banner:
         banner_title: Important
+      record_keeping_banner:
+        message_html: You must keep a record of all your waste activity. Read %{link} (opens in a new window)
+        link_text: Registration guidance
+        link_url: https://www.gov.uk/government/publications/waste-exemptions-how-to-choose-register-and-pay/registration-rules-and-guidance
       reg_reform:
         link_text: New rules from January 2027
     farmer_bucket: Farmer exemptions

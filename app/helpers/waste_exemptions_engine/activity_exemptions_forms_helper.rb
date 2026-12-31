@@ -3,6 +3,7 @@
 module WasteExemptionsEngine
   module ActivityExemptionsFormsHelper
     WITHDRAWN_EXEMPTION_CODES = %w[T8 T9 U16].freeze
+    NEW_CONDITIONS_EXEMPTION_CODES = %w[U1 T4 T6 T12 D7 S1 S2].freeze
 
     def selected_activity_exemptions(transient_registration)
       WasteExemptionsEngine::Exemption.for_waste_activities(transient_registration.temp_waste_activities)
@@ -25,6 +26,10 @@ module WasteExemptionsEngine
 
     def exemption_due_to_be_withdrawn?(exemption)
       WITHDRAWN_EXEMPTION_CODES.include?(exemption.code)
+    end
+
+    def exemption_has_new_conditions?(exemption)
+      NEW_CONDITIONS_EXEMPTION_CODES.include?(exemption.code)
     end
 
     def farming_capped_charge_amount

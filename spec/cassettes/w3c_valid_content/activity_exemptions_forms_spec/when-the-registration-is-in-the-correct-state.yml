@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: post
-    uri: https://validator.w3.org/nu/?out=json&parser=html&showsource=yes
+    uri: http://localhost:8898/?out=json&parser=html&showsource=yes
     body:
       encoding: UTF-8
       string: "<!DOCTYPE html>\n<html>\n<head>\n  <title>Dummy</title>\n  <link rel=\"stylesheet\"
@@ -10,8 +10,16 @@ http_interactions:
         media=\"all\" data-turbolinks-track=\"true\" />\n  <script src=\"/assets/application-27610091f46e727a1f66f9cb19723cc85f0650e9104ebef84934c9e9cc9b5eb0.js\"
         data-turbolinks-track=\"true\"></script>\n  \n</head>\n<body>\n\n\n\n<div
         class=\"govuk-grid-row\">\n  <div class=\"govuk-grid-column-two-thirds\">\n
+        \     <section class=\"govuk-notification-banner\" aria-labelledby=\"govuk-notification-banner-title\"
+        data-module=\"govuk-notification-banner\">\n  <div class=\"govuk-notification-banner__header\">\n
+        \   <h2 class=\"govuk-notification-banner__title\" id=\"govuk-notification-banner-title\">\n
+        \     Important\n    </h2>\n  </div>\n  <div class=\"govuk-notification-banner__content\">\n
+        \   <p class=\"govuk-notification-banner__heading\">\n      You must keep
+        a record of all your waste activity. Read <a class=\"govuk-notification-banner__link\"
+        target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.gov.uk/government/publications/waste-exemptions-how-to-choose-register-and-pay/registration-rules-and-guidance\">Registration
+        guidance</a> (opens in a new window)\n    </p>\n  </div>\n</section>\n\n\n\n
         \   <form class=\"new_activity_exemptions_form\" id=\"new_activity_exemptions_form\"
-        action=\"/waste_exemptions_engine/5mTFQpYgcijsSQvtUTSEwwef/select-waste-exemptions\"
+        action=\"/waste_exemptions_engine/UohYNMLAqjpehPCKx7ssm6DR/select-waste-exemptions\"
         accept-charset=\"UTF-8\" method=\"post\">\n      <div class=\"govuk-grid-row\">\n
         \ <div class=\"govuk-grid-column-two-thirds\">\n    \n  </div>\n</div>\n\n\n
         \     <h1 class=\"govuk-heading-l\">Choose your waste exemptions</h1>\n\n
@@ -22,9 +30,9 @@ http_interactions:
         charges are shown in full.</p>\n      <p class=\"govuk-body\">Discounted charges
         are shown in brackets.</p>\n\n      <p class=\"govuk-body\"><strong>(F) means
         it is on a list of common farming exemptions.</strong></p>\n      <p class=\"govuk-body\">Farmers
-        pay a capped charge of £88 for farming exemptions registered on a farm.</p>\n\n
+        pay a capped charge of £388.18 for farming exemptions registered on a farm.</p>\n\n
         \     <p class=\"govuk-body\">All exemptions are free for charities.</p>\n\n
-        \     <p class=\"govuk-body\">See <a target=\"_blank\" href=\"https://www.gov.uk/guidance/waste-exemptions-environmental-permits#waste-exemption-charges\">Waste
+        \     <p class=\"govuk-body\">See <a target=\"_blank\" href=\"https://www.gov.uk/government/publications/waste-exemptions-how-to-choose-register-and-pay/waste-exemption-charges\">Waste
         exemption charges</a> (opens in a new window)</p>\n\n      <button type=\"submit\"
         formnovalidate=\"formnovalidate\" class=\"govuk-button\" data-module=\"govuk-button\"
         data-prevent-double-click=\"true\">Continue</button>\n</form>  </div>\n</div>\n\n\n</body>\n</html>\n"
@@ -42,16 +50,12 @@ http_interactions:
       code: 200
       message: OK
     headers:
+      Server:
+      - Jetty(12.0.34)
       Date:
-      - Mon, 02 Mar 2026 19:21:14 GMT
-      Content-Type:
-      - application/json;charset=utf-8
-      Transfer-Encoding:
-      - chunked
-      Connection:
-      - keep-alive
-      Cf-Ray:
-      - 9d62c365c9b6a49a-LHR
+      - Tue, 29 Dec 2026 13:32:23 GMT
+      Vary:
+      - Accept-Encoding
       Accept-Encoding:
       - gzip
       Access-Control-Allow-Origin:
@@ -62,34 +66,13 @@ http_interactions:
       - no-cache, no-store, must-revalidate
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Vary:
-      - Accept-Encoding
-      Via:
-      - 1.1 validator.w3.org
-      X-Request-Id:
-      - 9d62c365c9b6a49a
-      Strict-Transport-Security:
-      - max-age=15552015; preload
-      Public-Key-Pins:
-      - pin-sha256="cN0QSpPIkuwpT6iP2YjEo1bEwGpH/yiUn6yhdy+HNto="; pin-sha256="WGJkyYjx1QMdMe0UqlyOKXtydPDVrk7sl2fV+nNm1r4=";
-        pin-sha256="LrKdTxZLRTvyHM4/atX2nquX9BeHRZMCxg3cf4rhc2I="; max-age=864000
-      X-Frame-Options:
-      - deny
-      X-Xss-Protection:
-      - 1; mode=block
-      Cf-Cache-Status:
-      - DYNAMIC
-      Set-Cookie:
-      - __cf_bm=XGRXmuvHmbkmcH.l7mWTTOEeLWn_85xnKpcbWnvuGGQ-1772479274-1.0.1.1-ziZChsgZVxBB_rV9WdIrlJpnX3Tv3gLHUPylfm4wVhfftfVsuSH_WJ2Vgsm08ZpRPlOZZnYP2_Ja__r3SoLWOb8ahE4Ndc8DXtrtujBQMZA;
-        path=/; expires=Mon, 02-Mar-26 19:51:14 GMT; domain=.w3.org; HttpOnly; Secure;
-        SameSite=None
-      Server:
-      - cloudflare
-      Alt-Svc:
-      - h3=":443"; ma=86400
+      Content-Type:
+      - application/json;charset=utf-8
+      Transfer-Encoding:
+      - chunked
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJ2ZXJzaW9uIjoiMjYuMi4yNiIsIm1lc3NhZ2VzIjpbeyJ0eXBlIjoiaW5mbyIsImxhc3RMaW5lIjo1LCJsYXN0Q29sdW1uIjoxNjQsImZpcnN0Q29sdW1uIjozLCJtZXNzYWdlIjoiVHJhaWxpbmcgc2xhc2ggb24gdm9pZCBlbGVtZW50cyBoYXMgbm8gZWZmZWN0IGFuZCBpbnRlcmFjdHMgYmFkbHkgd2l0aCB1bnF1b3RlZCBhdHRyaWJ1dGUgdmFsdWVzLiIsImV4dHJhY3QiOiIvdGl0bGU+XG4gIDxsaW5rIHJlbD1cInN0eWxlc2hlZXRcIiBocmVmPVwiL2Fzc2V0cy9hcHBsaWNhdGlvbi0wNDAyNDM4MjM5MWJiOTEwNTg0MTQ1ZDgxMTNjZjM1ZWYzNzZiNTVkMTI1YmI0NTE2Y2ViZWIxNGNlNzg4NTk3LmNzc1wiIG1lZGlhPVwiYWxsXCIgZGF0YS10dXJib2xpbmtzLXRyYWNrPVwidHJ1ZVwiIC8+XG4gIDxzYyIsImhpbGl0ZVN0YXJ0IjoxMCwiaGlsaXRlTGVuZ3RoIjoxNjJ9LHsidHlwZSI6ImluZm8iLCJsYXN0TGluZSI6MiwiZmlyc3RMaW5lIjoxLCJsYXN0Q29sdW1uIjo2LCJmaXJzdENvbHVtbiI6MTYsInN1YlR5cGUiOiJ3YXJuaW5nIiwibWVzc2FnZSI6IkNvbnNpZGVyIGFkZGluZyBhIOKAnGxhbmfigJ0gYXR0cmlidXRlIHRvIHRoZSDigJxodG1s4oCdIHN0YXJ0IHRhZyB0byBkZWNsYXJlIHRoZSBsYW5ndWFnZSBvZiB0aGlzIGRvY3VtZW50LiIsImV4dHJhY3QiOiJUWVBFIGh0bWw+XG48aHRtbD5cbjxoZWFkIiwiaGlsaXRlU3RhcnQiOjEwLCJoaWxpdGVMZW5ndGgiOjd9XSwic291cmNlIjp7InR5cGUiOiJ0ZXh0L2h0bWwiLCJlbmNvZGluZyI6IlVURi04IiwiY29kZSI6IjwhRE9DVFlQRSBodG1sPlxuPGh0bWw+XG48aGVhZD5cbiAgPHRpdGxlPkR1bW15PC90aXRsZT5cbiAgPGxpbmsgcmVsPVwic3R5bGVzaGVldFwiIGhyZWY9XCIvYXNzZXRzL2FwcGxpY2F0aW9uLTA0MDI0MzgyMzkxYmI5MTA1ODQxNDVkODExM2NmMzVlZjM3NmI1NWQxMjViYjQ1MTZjZWJlYjE0Y2U3ODg1OTcuY3NzXCIgbWVkaWE9XCJhbGxcIiBkYXRhLXR1cmJvbGlua3MtdHJhY2s9XCJ0cnVlXCIgLz5cbiAgPHNjcmlwdCBzcmM9XCIvYXNzZXRzL2FwcGxpY2F0aW9uLTI3NjEwMDkxZjQ2ZTcyN2ExZjY2ZjljYjE5NzIzY2M4NWYwNjUwZTkxMDRlYmVmODQ5MzRjOWU5Y2M5YjVlYjAuanNcIiBkYXRhLXR1cmJvbGlua3MtdHJhY2s9XCJ0cnVlXCI+PC9zY3JpcHQ+XG4gIFxuPC9oZWFkPlxuPGJvZHk+XG5cblxuXG48ZGl2IGNsYXNzPVwiZ292dWstZ3JpZC1yb3dcIj5cbiAgPGRpdiBjbGFzcz1cImdvdnVrLWdyaWQtY29sdW1uLXR3by10aGlyZHNcIj5cbiAgICA8Zm9ybSBjbGFzcz1cIm5ld19hY3Rpdml0eV9leGVtcHRpb25zX2Zvcm1cIiBpZD1cIm5ld19hY3Rpdml0eV9leGVtcHRpb25zX2Zvcm1cIiBhY3Rpb249XCIvd2FzdGVfZXhlbXB0aW9uc19lbmdpbmUvNW1URlFwWWdjaWpzU1F2dFVUU0V3d2VmL3NlbGVjdC13YXN0ZS1leGVtcHRpb25zXCIgYWNjZXB0LWNoYXJzZXQ9XCJVVEYtOFwiIG1ldGhvZD1cInBvc3RcIj5cbiAgICAgIDxkaXYgY2xhc3M9XCJnb3Z1ay1ncmlkLXJvd1wiPlxuICA8ZGl2IGNsYXNzPVwiZ292dWstZ3JpZC1jb2x1bW4tdHdvLXRoaXJkc1wiPlxuICAgIFxuICA8L2Rpdj5cbjwvZGl2PlxuXG5cbiAgICAgIDxoMSBjbGFzcz1cImdvdnVrLWhlYWRpbmctbFwiPkNob29zZSB5b3VyIHdhc3RlIGV4ZW1wdGlvbnM8L2gxPlxuXG4gICAgICA8ZGl2IGNsYXNzPVwiZ292dWstZm9ybS1ncm91cCBcIj5cbiAgICAgICAgPGZpZWxkc2V0IGlkPVwibWF0Y2hlZF9leGVtcHRpb25zXCIgY2xhc3M9XCJnb3Z1ay1maWVsZHNldFwiPlxuICAgICAgICAgIDxsZWdlbmQgY2xhc3M9XCJnb3Z1ay12aXN1YWxseS1oaWRkZW5cIj53YXN0ZSBleGVtcHRpb25zPC9sZWdlbmQ+XG5cbiAgICAgICAgICA8ZGl2IGNsYXNzPVwiZ292dWstY2hlY2tib3hlc1wiPlxuICAgICAgICAgIDwvZGl2PlxuICAgICAgICA8L2ZpZWxkc2V0PlxuICAgICAgPC9kaXY+XG5cbiAgICAgIDxwIGNsYXNzPVwiZ292dWstYm9keVwiPkNvbXBsaWFuY2UgY2hhcmdlcyBhcmUgc2hvd24gaW4gZnVsbC48L3A+XG4gICAgICA8cCBjbGFzcz1cImdvdnVrLWJvZHlcIj5EaXNjb3VudGVkIGNoYXJnZXMgYXJlIHNob3duIGluIGJyYWNrZXRzLjwvcD5cblxuICAgICAgPHAgY2xhc3M9XCJnb3Z1ay1ib2R5XCI+PHN0cm9uZz4oRikgbWVhbnMgaXQgaXMgb24gYSBsaXN0IG9mIGNvbW1vbiBmYXJtaW5nIGV4ZW1wdGlvbnMuPC9zdHJvbmc+PC9wPlxuICAgICAgPHAgY2xhc3M9XCJnb3Z1ay1ib2R5XCI+RmFybWVycyBwYXkgYSBjYXBwZWQgY2hhcmdlIG9mIMKjODggZm9yIGZhcm1pbmcgZXhlbXB0aW9ucyByZWdpc3RlcmVkIG9uIGEgZmFybS48L3A+XG5cbiAgICAgIDxwIGNsYXNzPVwiZ292dWstYm9keVwiPkFsbCBleGVtcHRpb25zIGFyZSBmcmVlIGZvciBjaGFyaXRpZXMuPC9wPlxuXG4gICAgICA8cCBjbGFzcz1cImdvdnVrLWJvZHlcIj5TZWUgPGEgdGFyZ2V0PVwiX2JsYW5rXCIgaHJlZj1cImh0dHBzOi8vd3d3Lmdvdi51ay9ndWlkYW5jZS93YXN0ZS1leGVtcHRpb25zLWVudmlyb25tZW50YWwtcGVybWl0cyN3YXN0ZS1leGVtcHRpb24tY2hhcmdlc1wiPldhc3RlIGV4ZW1wdGlvbiBjaGFyZ2VzPC9hPiAob3BlbnMgaW4gYSBuZXcgd2luZG93KTwvcD5cblxuICAgICAgPGJ1dHRvbiB0eXBlPVwic3VibWl0XCIgZm9ybW5vdmFsaWRhdGU9XCJmb3Jtbm92YWxpZGF0ZVwiIGNsYXNzPVwiZ292dWstYnV0dG9uXCIgZGF0YS1tb2R1bGU9XCJnb3Z1ay1idXR0b25cIiBkYXRhLXByZXZlbnQtZG91YmxlLWNsaWNrPVwidHJ1ZVwiPkNvbnRpbnVlPC9idXR0b24+XG48L2Zvcm0+ICA8L2Rpdj5cbjwvZGl2PlxuXG5cbjwvYm9keT5cbjwvaHRtbD4ifX0K
-  recorded_at: Mon, 02 Mar 2026 19:21:14 GMT
-recorded_with: VCR 6.4.0
+        eyJ2ZXJzaW9uIjoiMjYuMTIuMjIgKGY2OTViMTUpIiwibWVzc2FnZXMiOlt7InR5cGUiOiJpbmZvIiwibGFzdExpbmUiOjUsImxhc3RDb2x1bW4iOjE2NCwiZmlyc3RDb2x1bW4iOjMsIm1lc3NhZ2UiOiJUcmFpbGluZyBzbGFzaCBvbiB2b2lkIGVsZW1lbnRzIGhhcyBubyBlZmZlY3QgYW5kIGludGVyYWN0cyBiYWRseSB3aXRoIHVucXVvdGVkIGF0dHJpYnV0ZSB2YWx1ZXMuIiwiZXh0cmFjdCI6Ii90aXRsZT5cbiAgPGxpbmsgcmVsPVwic3R5bGVzaGVldFwiIGhyZWY9XCIvYXNzZXRzL2FwcGxpY2F0aW9uLTA0MDI0MzgyMzkxYmI5MTA1ODQxNDVkODExM2NmMzVlZjM3NmI1NWQxMjViYjQ1MTZjZWJlYjE0Y2U3ODg1OTcuY3NzXCIgbWVkaWE9XCJhbGxcIiBkYXRhLXR1cmJvbGlua3MtdHJhY2s9XCJ0cnVlXCIgLz5cbiAgPHNjIiwiaGlsaXRlU3RhcnQiOjEwLCJoaWxpdGVMZW5ndGgiOjE2Mn0seyJ0eXBlIjoiaW5mbyIsImxhc3RMaW5lIjoyLCJmaXJzdExpbmUiOjEsImxhc3RDb2x1bW4iOjYsImZpcnN0Q29sdW1uIjoxNiwic3ViVHlwZSI6Indhcm5pbmciLCJtZXNzYWdlIjoiQ29uc2lkZXIgYWRkaW5nIGEg4oCcbGFuZ+KAnSBhdHRyaWJ1dGUgdG8gdGhlIOKAnGh0bWzigJ0gc3RhcnQgdGFnIHRvIGRlY2xhcmUgdGhlIGxhbmd1YWdlIG9mIHRoaXMgZG9jdW1lbnQuIiwiZXh0cmFjdCI6IlRZUEUgaHRtbD5cbjxodG1sPlxuPGhlYWQiLCJoaWxpdGVTdGFydCI6MTAsImhpbGl0ZUxlbmd0aCI6N31dLCJzb3VyY2UiOnsidHlwZSI6InRleHQvaHRtbCIsImVuY29kaW5nIjoiVVRGLTgiLCJjb2RlIjoiPCFET0NUWVBFIGh0bWw+XG48aHRtbD5cbjxoZWFkPlxuICA8dGl0bGU+RHVtbXk8L3RpdGxlPlxuICA8bGluayByZWw9XCJzdHlsZXNoZWV0XCIgaHJlZj1cIi9hc3NldHMvYXBwbGljYXRpb24tMDQwMjQzODIzOTFiYjkxMDU4NDE0NWQ4MTEzY2YzNWVmMzc2YjU1ZDEyNWJiNDUxNmNlYmViMTRjZTc4ODU5Ny5jc3NcIiBtZWRpYT1cImFsbFwiIGRhdGEtdHVyYm9saW5rcy10cmFjaz1cInRydWVcIiAvPlxuICA8c2NyaXB0IHNyYz1cIi9hc3NldHMvYXBwbGljYXRpb24tMjc2MTAwOTFmNDZlNzI3YTFmNjZmOWNiMTk3MjNjYzg1ZjA2NTBlOTEwNGViZWY4NDkzNGM5ZTljYzliNWViMC5qc1wiIGRhdGEtdHVyYm9saW5rcy10cmFjaz1cInRydWVcIj48L3NjcmlwdD5cbiAgXG48L2hlYWQ+XG48Ym9keT5cblxuXG5cbjxkaXYgY2xhc3M9XCJnb3Z1ay1ncmlkLXJvd1wiPlxuICA8ZGl2IGNsYXNzPVwiZ292dWstZ3JpZC1jb2x1bW4tdHdvLXRoaXJkc1wiPlxuICAgICAgPHNlY3Rpb24gY2xhc3M9XCJnb3Z1ay1ub3RpZmljYXRpb24tYmFubmVyXCIgYXJpYS1sYWJlbGxlZGJ5PVwiZ292dWstbm90aWZpY2F0aW9uLWJhbm5lci10aXRsZVwiIGRhdGEtbW9kdWxlPVwiZ292dWstbm90aWZpY2F0aW9uLWJhbm5lclwiPlxuICA8ZGl2IGNsYXNzPVwiZ292dWstbm90aWZpY2F0aW9uLWJhbm5lcl9faGVhZGVyXCI+XG4gICAgPGgyIGNsYXNzPVwiZ292dWstbm90aWZpY2F0aW9uLWJhbm5lcl9fdGl0bGVcIiBpZD1cImdvdnVrLW5vdGlmaWNhdGlvbi1iYW5uZXItdGl0bGVcIj5cbiAgICAgIEltcG9ydGFudFxuICAgIDwvaDI+XG4gIDwvZGl2PlxuICA8ZGl2IGNsYXNzPVwiZ292dWstbm90aWZpY2F0aW9uLWJhbm5lcl9fY29udGVudFwiPlxuICAgIDxwIGNsYXNzPVwiZ292dWstbm90aWZpY2F0aW9uLWJhbm5lcl9faGVhZGluZ1wiPlxuICAgICAgWW91IG11c3Qga2VlcCBhIHJlY29yZCBvZiBhbGwgeW91ciB3YXN0ZSBhY3Rpdml0eS4gUmVhZCA8YSBjbGFzcz1cImdvdnVrLW5vdGlmaWNhdGlvbi1iYW5uZXJfX2xpbmtcIiB0YXJnZXQ9XCJfYmxhbmtcIiByZWw9XCJub29wZW5lciBub3JlZmVycmVyXCIgaHJlZj1cImh0dHBzOi8vd3d3Lmdvdi51ay9nb3Zlcm5tZW50L3B1YmxpY2F0aW9ucy93YXN0ZS1leGVtcHRpb25zLWhvdy10by1jaG9vc2UtcmVnaXN0ZXItYW5kLXBheS9yZWdpc3RyYXRpb24tcnVsZXMtYW5kLWd1aWRhbmNlXCI+UmVnaXN0cmF0aW9uIGd1aWRhbmNlPC9hPiAob3BlbnMgaW4gYSBuZXcgd2luZG93KVxuICAgIDwvcD5cbiAgPC9kaXY+XG48L3NlY3Rpb24+XG5cblxuXG4gICAgPGZvcm0gY2xhc3M9XCJuZXdfYWN0aXZpdHlfZXhlbXB0aW9uc19mb3JtXCIgaWQ9XCJuZXdfYWN0aXZpdHlfZXhlbXB0aW9uc19mb3JtXCIgYWN0aW9uPVwiL3dhc3RlX2V4ZW1wdGlvbnNfZW5naW5lL1VvaFlOTUxBcWpwZWhQQ0t4N3NzbTZEUi9zZWxlY3Qtd2FzdGUtZXhlbXB0aW9uc1wiIGFjY2VwdC1jaGFyc2V0PVwiVVRGLThcIiBtZXRob2Q9XCJwb3N0XCI+XG4gICAgICA8ZGl2IGNsYXNzPVwiZ292dWstZ3JpZC1yb3dcIj5cbiAgPGRpdiBjbGFzcz1cImdvdnVrLWdyaWQtY29sdW1uLXR3by10aGlyZHNcIj5cbiAgICBcbiAgPC9kaXY+XG48L2Rpdj5cblxuXG4gICAgICA8aDEgY2xhc3M9XCJnb3Z1ay1oZWFkaW5nLWxcIj5DaG9vc2UgeW91ciB3YXN0ZSBleGVtcHRpb25zPC9oMT5cblxuICAgICAgPGRpdiBjbGFzcz1cImdvdnVrLWZvcm0tZ3JvdXAgXCI+XG4gICAgICAgIDxmaWVsZHNldCBpZD1cIm1hdGNoZWRfZXhlbXB0aW9uc1wiIGNsYXNzPVwiZ292dWstZmllbGRzZXRcIj5cbiAgICAgICAgICA8bGVnZW5kIGNsYXNzPVwiZ292dWstdmlzdWFsbHktaGlkZGVuXCI+d2FzdGUgZXhlbXB0aW9uczwvbGVnZW5kPlxuXG4gICAgICAgICAgPGRpdiBjbGFzcz1cImdvdnVrLWNoZWNrYm94ZXNcIj5cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgPC9maWVsZHNldD5cbiAgICAgIDwvZGl2PlxuXG4gICAgICA8cCBjbGFzcz1cImdvdnVrLWJvZHlcIj5Db21wbGlhbmNlIGNoYXJnZXMgYXJlIHNob3duIGluIGZ1bGwuPC9wPlxuICAgICAgPHAgY2xhc3M9XCJnb3Z1ay1ib2R5XCI+RGlzY291bnRlZCBjaGFyZ2VzIGFyZSBzaG93biBpbiBicmFja2V0cy48L3A+XG5cbiAgICAgIDxwIGNsYXNzPVwiZ292dWstYm9keVwiPjxzdHJvbmc+KEYpIG1lYW5zIGl0IGlzIG9uIGEgbGlzdCBvZiBjb21tb24gZmFybWluZyBleGVtcHRpb25zLjwvc3Ryb25nPjwvcD5cbiAgICAgIDxwIGNsYXNzPVwiZ292dWstYm9keVwiPkZhcm1lcnMgcGF5IGEgY2FwcGVkIGNoYXJnZSBvZiDCozM4OC4xOCBmb3IgZmFybWluZyBleGVtcHRpb25zIHJlZ2lzdGVyZWQgb24gYSBmYXJtLjwvcD5cblxuICAgICAgPHAgY2xhc3M9XCJnb3Z1ay1ib2R5XCI+QWxsIGV4ZW1wdGlvbnMgYXJlIGZyZWUgZm9yIGNoYXJpdGllcy48L3A+XG5cbiAgICAgIDxwIGNsYXNzPVwiZ292dWstYm9keVwiPlNlZSA8YSB0YXJnZXQ9XCJfYmxhbmtcIiBocmVmPVwiaHR0cHM6Ly93d3cuZ292LnVrL2dvdmVybm1lbnQvcHVibGljYXRpb25zL3dhc3RlLWV4ZW1wdGlvbnMtaG93LXRvLWNob29zZS1yZWdpc3Rlci1hbmQtcGF5L3dhc3RlLWV4ZW1wdGlvbi1jaGFyZ2VzXCI+V2FzdGUgZXhlbXB0aW9uIGNoYXJnZXM8L2E+IChvcGVucyBpbiBhIG5ldyB3aW5kb3cpPC9wPlxuXG4gICAgICA8YnV0dG9uIHR5cGU9XCJzdWJtaXRcIiBmb3Jtbm92YWxpZGF0ZT1cImZvcm1ub3ZhbGlkYXRlXCIgY2xhc3M9XCJnb3Z1ay1idXR0b25cIiBkYXRhLW1vZHVsZT1cImdvdnVrLWJ1dHRvblwiIGRhdGEtcHJldmVudC1kb3VibGUtY2xpY2s9XCJ0cnVlXCI+Q29udGludWU8L2J1dHRvbj5cbjwvZm9ybT4gIDwvZGl2PlxuPC9kaXY+XG5cblxuPC9ib2R5PlxuPC9odG1sPiJ9fQo=
+  recorded_at: Tue, 29 Dec 2026 13:32:23 GMT
+recorded_with: VCR 6.4.1

@@ -5,7 +5,11 @@ en:
         back_link: Back
         heading: Your waste exemptions
         description: These are the exemptions you have chosen
-        reg_reform_withdrawal_html: U16, T8 and T9 exemptions are due to be withdrawn. Read<br> %{link} (opens in a new window)
+        reg_reform:
+          withdrawal: U16, T8 and T9 exemptions are being withdrawn.
+          new_conditions: You must get ready to comply with new conditions for U1, T4, T6, T12, D7, S1 and S2 exemptions.
+          read_about_html: Read about %{link} (opens in a new window)
+          link_text: New rules and conditions
         options:
           standard:
             "true": I want to continue with these exemptions

@@ -111,24 +111,24 @@ module WasteExemptionsEngine
       end
     end
 
+    shared_examples "matches exemption codes" do |method, codes, other_code|
+      codes.each do |code|
+        it "returns true for #{code}" do
+          expect(helper.public_send(method, build(:exemption, code:))).to be true
+        end
+      end
+
+      it "returns false for #{other_code}" do
+        expect(helper.public_send(method, build(:exemption, code: other_code))).to be false
+      end
+    end
+
     describe "#exemption_due_to_be_withdrawn?" do
-      %w[T8 T9 U16].each do |code|
-        context "when the exemption code is #{code}" do
-          let(:exemption) { build(:exemption, code:) }
+      it_behaves_like "matches exemption codes", :exemption_due_to_be_withdrawn?, %w[T8 T9 U16], "U1"
+    end
 
-          it "returns true" do
-            expect(helper.exemption_due_to_be_withdrawn?(exemption)).to be true
-          end
-        end
-      end
-
-      context "when the exemption code is not due to be withdrawn" do
-        let(:exemption) { build(:exemption, code: "U1") }
-
-        it "returns false" do
-          expect(helper.exemption_due_to_be_withdrawn?(exemption)).to be false
-        end
-      end
+    describe "#exemption_has_new_conditions?" do
+      it_behaves_like "matches exemption codes", :exemption_has_new_conditions?, %w[U1 T4 T6 T12 D7 S1 S2], "T8"
     end
   end
 end
