@@ -14,8 +14,15 @@ en:
         payment_options:
           card: Pay by credit, debit card, Google or Apple Pay
           card_hint: You will be transferred to our secure GovPay site. We accept MasterCard, Maestro and Visa.
+          padlock_card: Pay by credit or debit card
+          padlock_card_hint: We accept MasterCard, Maestro and Visa.
           bank: Pay by bank transfer
         payment_submit_button_label: Proceed to payment
+      create:
+        padlock_error_title: A problem with your payment
+        padlock_error: The payment could not be sent to Padlock. Please try again or select a different payment method.
+        padlock_agent_not_found_title: You are not logged in to your account
+        padlock_agent_not_found: There is no Storm account linked to this back office account.
   activemodel:
     errors:
       models:

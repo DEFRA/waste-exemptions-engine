@@ -1,0 +1,29 @@
+en:
+  waste_exemptions_engine:
+    payment_status_forms:
+      new:
+        title: Open Padlock to take payment
+        heading: Open Padlock to take payment
+        instructions: When you've authorised the payment in Padlock, this page will update or you can select 'Get payment status'.
+        sending_heading: Opening Padlock to take payment
+        sending_instructions: This page will update when the Padlock panel opens in Storm. This can take up to 30 seconds.
+        check_button: Get payment status
+        cancel_button: Cancel payment
+      check:
+        pending_title: The payment has not come through yet
+        pending: Wait for the caller to finish entering their card details in Padlock, then get the payment status again.
+        sending_title: The payment is still being sent to Padlock
+        sending: Wait for the PADLOCK panel to open in Storm DTA, then get the payment status again.
+        send_failed_title: There is a problem
+        send_failed: You must be logged in to Storm and on a call with the customer to take payment.
+        status_unavailable_title: The payment status could not be checked
+        status_unavailable: There was a problem getting the payment status from GOV.UK Pay. Try again in a few minutes.
+      cancel:
+        message_title: Payment has been cancelled
+        message: Try again or use a different payment method.
+      error:
+        message_title: A problem with your payment
+        message: An error has occurred and your payment has not been processed. Please try again or select a different payment method.
+      failure:
+        message_title: Payment has been refused
+        message: Try again or use a different payment method.

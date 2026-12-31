@@ -41,6 +41,7 @@ Metrics/ClassLength:
     - app/services/waste_exemptions_engine/registration_completion_service.rb
     - app/presenters/waste_exemptions_engine/exemption_costs_presenter.rb
     - app/controllers/waste_exemptions_engine/govpay_forms_controller.rb
+    - app/controllers/waste_exemptions_engine/payment_status_forms_controller.rb
 
 # Some modules need to be lengthy, especially specs
 Metrics/ModuleLength:

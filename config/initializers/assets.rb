@@ -14,3 +14,6 @@ Rails.application.config.assets.precompile += %w[certificates.css]
 
 # Interactive map init script (loaded per-page on the site-grid-reference page)
 Rails.application.config.assets.precompile += %w[waste_exemptions_engine/interactive_map_init.js]
+
+# Payment status script (loaded per-page on the payment-status page)
+Rails.application.config.assets.precompile += %w[waste_exemptions_engine/payment_status.js]
