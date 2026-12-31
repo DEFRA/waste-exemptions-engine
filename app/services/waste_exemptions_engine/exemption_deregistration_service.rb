@@ -62,6 +62,11 @@ module WasteExemptionsEngine
     end
 
     def create_paper_trail_version
+      @original_registration.registration_exemptions.reload
+      @original_registration.assign_attributes(
+        reason_for_change: I18n.t("self_serve_deregistration.message"),
+        updated_at: Time.zone.now
+      )
       @original_registration.paper_trail.save_with_version
     end
   end

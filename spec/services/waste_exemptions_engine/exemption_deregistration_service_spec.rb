@@ -19,6 +19,29 @@ module WasteExemptionsEngine
         allow(registration_edit_confirmation_email_service).to receive(:run)
       end
 
+      shared_examples "records the deregistration in the registration version" do
+        let(:version) { registration.versions.reorder(:id).last }
+        let(:version_json) { JSON.parse(version.json) }
+
+        before { registration.update_columns(reason_for_change: "An older reason", updated_at: 1.week.ago) }
+
+        it "saves the ceased exemptions" do
+          run_service
+          ceased = version_json["registration_exemptions"].select { |re| re["state"] == "ceased" }
+          expect(ceased.pluck("exemption_id")).to match_array(removed_exemption_ids)
+        end
+
+        it "saves the reason for change" do
+          run_service
+          expect(version_json["reason_for_change"]).to eq(I18n.t("self_serve_deregistration.message"))
+        end
+
+        it "is dated at the time of the deregistration" do
+          run_service
+          expect(version.created_at).to be_within(1.minute).of(Time.zone.now)
+        end
+      end
+
       context "with no changes" do
         it "does not modify the registration" do
           expect { run_service }.not_to change(transient_registration, :updated_at)
@@ -40,6 +63,8 @@ module WasteExemptionsEngine
       end
 
       context "with all exemptions removed" do
+        let(:removed_exemption_ids) { registration.registration_exemptions.pluck(:exemption_id) }
+
         before do
           transient_registration.exemptions = []
           transient_registration.save!
@@ -72,6 +97,8 @@ module WasteExemptionsEngine
         end
 
         with_versioning do
+          it_behaves_like "records the deregistration in the registration version"
+
           it "creates a new registration version" do
             expect { run_service }.to change { registration.versions.count }.by(1)
           end
@@ -145,6 +172,8 @@ module WasteExemptionsEngine
         end
 
         with_versioning do
+          it_behaves_like "records the deregistration in the registration version"
+
           it "creates a new registration version" do
             expect { run_service }.to change { registration.versions.count }.by(1)
           end
